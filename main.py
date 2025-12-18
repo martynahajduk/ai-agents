@@ -5,15 +5,15 @@ from pathlib import Path
 from dataclasses import is_dataclass, asdict
 
 from orchestrator import JobApplicationOrchestrator
-
+from dotenv import load_dotenv
+load_dotenv()
 
 
 def _read_text(path: Path) -> str:
-    return path.read_text(encoding="utf-8")
+    return path.read_text(encoding="utf-8", errors="ignore")
 
 
 def _field(obj, name: str, default=None):
-    """Tiny helper: supports dicts + dataclass-ish objects."""
     if obj is None:
         return default
     if isinstance(obj, dict):
@@ -22,7 +22,6 @@ def _field(obj, name: str, default=None):
 
 
 def _to_jsonable(obj):
-    """Convert dataclasses / nested stuff to JSON-friendly types."""
     if obj is None:
         return None
     if is_dataclass(obj):
@@ -42,7 +41,6 @@ def _print_requirements(reqs, title: str):
         print("(none)")
         return
     for i, r in enumerate(reqs, start=1):
-        # requirement can be dict or dataclass
         name = _field(r, "name", str(r))
         cat = _field(r, "category", "other")
         print(f"{i}. [{cat}] {name}")
@@ -70,7 +68,6 @@ def _print_match_result(match_result, title: str):
             req_name = _field(req, "name", str(req))
             cov = _field(d, "coverage_score", 0.0)
             covered_by = _field(d, "covered_by", []) or []
-            # show only first few hits so terminal isn't a novel
             covered_preview = covered_by[:3]
             print(f"- {req_name} | coverage={round(cov, 2)} | evidence={covered_preview}")
 
@@ -116,10 +113,6 @@ def _print_diff(before: str, after: str, title: str = "Resume diff (before -> af
 
 
 def _print_traces(traces: dict):
-    """
-    Print traces in a way that's useful but doesn't dump private chain-of-thought.
-    We show actions + observations (+ timestamp), so you can still debug the pipeline.
-    """
     print("\n=== TRACES (agent steps) ===")
     if not traces:
         print("(no traces)")
@@ -133,7 +126,6 @@ def _print_traces(traces: dict):
             continue
 
         for s in steps:
-            # keep it safe: we print action/observation, not "thought"
             n = s.get("step_number", "?")
             action = s.get("action", "?")
             obs = s.get("observation", "")
@@ -144,14 +136,30 @@ def _print_traces(traces: dict):
                 print(f"    -> {obs}")
 
 
-# -------------------------
-# main batch runner
-# -------------------------
+def _computed_explanation(before, after) -> str:
+    if before is None or after is None:
+        return ""
+    b_overall = _field(before, "overall_score")
+    a_overall = _field(after, "overall_score")
+    b_must = _field(before, "must_have_coverage")
+    a_must = _field(after, "must_have_coverage")
+    b_nice = _field(before, "nice_to_have_coverage")
+    a_nice = _field(after, "nice_to_have_coverage")
+
+    try:
+        delta = (a_overall or 0) - (b_overall or 0)
+        return (
+            f"Match score changed from {b_overall} to {a_overall} ({delta:+.2f}). "
+            f"Must-have coverage: {b_must} → {a_must}. "
+            f"Nice-to-have coverage: {b_nice} → {a_nice}."
+        )
+    except Exception:
+        return ""
+
 
 async def main():
-    # Important: use script location so it works no matter where you run it from
     base_dir = Path(__file__).resolve().parent
-    jobs_dir = base_dir / "job_posting"   # you said: singular folder name
+    jobs_dir = base_dir / "job_posting"
     cv_dir = base_dir / "cv"
     outputs_dir = base_dir / "outputs"
 
@@ -159,11 +167,10 @@ async def main():
     cv_files = sorted(cv_dir.glob("*.txt"))
 
     if not job_files:
-        raise FileNotFoundError(f"No job postings found. Put .txt files into: {jobs_dir}")
+        raise FileNotFoundError(f"No job postings found in: {jobs_dir}")
     if not cv_files:
-        raise FileNotFoundError(f"No CV found. Put at least one .txt file into: {cv_dir}")
+        raise FileNotFoundError(f"No CV found in: {cv_dir}")
 
-    # simple mode: first CV only (enough for the assignment, you can extend later)
     resume_text = _read_text(cv_files[0])
     print(f"Using CV: {cv_files[0].name}")
     print(f"Found job postings: {len(job_files)} files")
@@ -186,7 +193,6 @@ async def main():
         out = result.get("optimized_resume_output")
         traces = result.get("traces") or {}
 
-        # --- 1) job profile
         print("\n=== TRACE ID ===")
         print(trace_id)
 
@@ -196,59 +202,78 @@ async def main():
         _print_requirements(_field(profile, "must_have_requirements", []), "Must-have requirements")
         _print_requirements(_field(profile, "nice_to_have_requirements", []), "Nice-to-have requirements")
 
-        # --- 2) match before/after + explanation
-        before = _field(out, "match_result_before")
-        after = _field(out, "match_result_after")
-        explanation = _field(out, "explanation", "")
+        before = result.get("match_before") or _field(out, "match_result_before")
+        after = result.get("match_after") or _field(out, "match_result_after")
 
         _print_match_result(before, "MATCH BEFORE")
         _print_match_result(after, "MATCH AFTER")
+
+        explanation = _computed_explanation(before, after) or _field(out, "explanation", "")
         _print_text_block("EXPLANATION", explanation, limit=1200)
 
-        # --- 3) resume + diff
-        optimized_resume = _field(out, "optimized_resume", "")
+        # ✅ FIX: your output field is optimized_resume_text
+        optimized_resume = _field(out, "optimized_resume_text") or _field(out, "optimized_resume", "")
         _print_text_block("OPTIMIZED RESUME", optimized_resume, limit=1800)
         _print_diff(resume_text, optimized_resume, max_lines=220)
 
-        # --- 4) cover letter + interview prep
-        cover_letter = _field(out, "cover_letter", "")
+        cover_letter = result.get("cover_letter") or _field(out, "cover_letter", "")
         _print_text_block("COVER LETTER", cover_letter, limit=2200)
 
-        interview = _field(out, "interview_prep")
-        questions = _field(interview, "questions", []) or []
-        talking_points = _field(interview, "talking_points", []) or []
+        interview = result.get("interview_prep") or _field(out, "interview_prep")
+        questions = []
+        talking_points = []
+
+        if isinstance(interview, dict):
+            questions = interview.get("questions", []) or []
+            talking_points = interview.get("talking_points", []) or []
+        else:
+            questions = _field(interview, "questions", []) or []
+            talking_points = _field(interview, "talking_points", []) or []
 
         print("\n=== INTERVIEW PREP ===")
         print("\nQuestions:")
-        for q in questions:
-            print("-", q)
-        print("\nTalking points:")
-        for p in talking_points:
-            print("-", p)
+        if questions:
+            for q in questions:
+                print("-", q)
+        else:
+            print("(empty)")
 
-        # --- 5) traces
+        print("\nTalking points:")
+        if talking_points:
+            for p in talking_points:
+                print("-", p)
+        else:
+            print("(empty)")
+
         _print_traces(traces)
 
-        # --- save per-job detailed output (super useful for your report)
         detailed = {
             "job_file": jf.name,
             "trace_id": trace_id,
             "job_profile": _to_jsonable(profile),
             "optimized_resume_output": _to_jsonable(out),
+            "match_before": _to_jsonable(before),
+            "match_after": _to_jsonable(after),
+            "cover_letter": _to_jsonable(cover_letter),
+            "interview_prep": _to_jsonable(interview),
             "traces": _to_jsonable(traces),
+            "explanation": explanation,
         }
         detailed_path = outputs_dir / f"{jf.stem}__{trace_id}.json"
         detailed_path.write_text(json.dumps(detailed, indent=2, ensure_ascii=False), encoding="utf-8")
 
-        # --- summary row for batch results
+        before_score = _field(before, "overall_score")
+        after_score = _field(after, "overall_score")
+        improvement = round((after_score or 0) - (before_score or 0), 2)
+
         summary = {
             "job_file": jf.name,
             "trace_id": trace_id,
             "job_title": _field(profile, "title"),
             "company": _field(profile, "company"),
-            "before_score": _field(before, "overall_score"),
-            "after_score": _field(after, "overall_score"),
-            "improvement": round((_field(after, "overall_score", 0) or 0) - (_field(before, "overall_score", 0) or 0), 2),
+            "before_score": before_score,
+            "after_score": after_score,
+            "improvement": improvement,
             "details_file": str(detailed_path.name),
         }
 
@@ -257,7 +282,6 @@ async def main():
 
         results.append(summary)
 
-    # --- write batch results (this is your easy “deliverables evidence”)
     batch_path = outputs_dir / "batch_results.json"
     batch_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
 
@@ -271,8 +295,8 @@ async def main():
             f"| trace={r['trace_id']} | saved={r['details_file']}"
         )
 
-    print(f"\n✅ Saved batch: {batch_path}")
-    print(f"✅ Saved per-job details in: {outputs_dir}")
+    print(f"\nSaved batch: {batch_path}")
+    print(f"Saved per-job details in: {outputs_dir}")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,3 @@
-# agents/job_analysis_agent.py
 from __future__ import annotations
 
 import re
@@ -8,6 +7,7 @@ from agents.base import BaseAgent
 from llm_client import BaseLLMClient
 from memory import SharedMemory
 from models import JobProfile, JobRequirement
+from prompts import get_prompt  # ✅ prompt registry / versioning
 
 
 def _clean_md(text: str) -> str:
@@ -19,13 +19,12 @@ def _clean_md(text: str) -> str:
 
 class JobAnalysisAgent(BaseAgent):
     def __init__(self, llm: BaseLLMClient, memory: SharedMemory, trace_id: Optional[str] = None):
-        system_prompt = (
-            "You are JobAnalysisAgent. Extract the key requirements from a job posting. "
-            "Be concise and accurate. Do not invent requirements that are not in the posting."
-        )
+        # ✅ system prompt comes from prompts.py (versioned)
+        prompt = get_prompt("v1.1-job-analysis")
+
         super().__init__(
             name="job_analysis",
-            system_prompt=system_prompt,
+            system_prompt=prompt.system,
             llm=llm,
             memory=memory,
             trace_id=trace_id,
@@ -33,11 +32,12 @@ class JobAnalysisAgent(BaseAgent):
 
     async def run(self, job_posting: str) -> Dict[str, Any]:
         self.tracer.add_step(
-            thought="I need to read the posting and identify core requirements.",
+            thought="Read the posting and extract core requirements.",
             action="analyze_text",
             observation=f"Job posting length: {len(job_posting)} characters.",
         )
 
+        # This is dynamic context, so it stays here (not in prompts.py).
         user_prompt = f"""
 Parse the following job posting and return JSON with this schema:
 
@@ -70,6 +70,7 @@ JOB POSTING:
             out: List[JobRequirement] = []
             if not isinstance(items, list):
                 return out
+
             for it in items:
                 if isinstance(it, dict):
                     name = _clean_md(str(it.get("name", "")))
@@ -78,6 +79,7 @@ JOB POSTING:
                 else:
                     out.append(JobRequirement(name=_clean_md(str(it)), category="other", must_have=must_have))
 
+            # basic dedupe
             seen = set()
             deduped: List[JobRequirement] = []
             for r in out:
@@ -102,7 +104,7 @@ JOB POSTING:
         self.memory.set_job_profile(profile)
 
         self.tracer.add_step(
-            thought="I produced a structured analysis of the job posting.",
+            thought="Structured job profile extracted.",
             action="llm_chat_json",
             observation=f"Extracted {len(must_have)} must-have and {len(nice)} nice-to-have requirements.",
         )

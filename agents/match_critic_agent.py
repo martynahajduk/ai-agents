@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from agents.base import BaseAgent
 from prompts import get_prompt
@@ -12,13 +12,13 @@ class MatchCriticAgent(BaseAgent):
 
     Purpose:
     - Look at missing requirements after optimization
-    - Suggest *truthful* resume edits (e.g., "mention Power BI in skills" if it's already true)
+    - Suggest *truthful* resume edits (only things supported by ORIGINAL resume)
 
-    This agent exists to prevent the classic issue:
-    "optimizer rewrote resume nicely but removed keywords -> match score drops".
+    Think of it as the "quality guard":
+    it helps when the resume got prettier but match score dropped.
     """
 
-    def __init__(self, llm, memory, trace_id: str):
+    def __init__(self, llm, memory, trace_id: Optional[str] = None):
         prompt = get_prompt("v1.1-match-critic")
         super().__init__(
             name="match_critic",
@@ -29,11 +29,18 @@ class MatchCriticAgent(BaseAgent):
         )
 
     async def run(self, **kwargs) -> Dict[str, Any]:
-        job_profile = kwargs["job_profile"]
-        optimized_resume = kwargs["optimized_resume"]
-        missing_must = kwargs["missing_must_have"]
-        missing_nice = kwargs["missing_nice_to_have"]
-        original_resume = kwargs["original_resume"]
+        job_profile = kwargs.get("job_profile")
+        optimized_resume = kwargs.get("optimized_resume")
+        missing_must = kwargs.get("missing_must_have") or []
+        missing_nice = kwargs.get("missing_nice_to_have") or []
+        original_resume = kwargs.get("original_resume")
+
+        if job_profile is None:
+            raise ValueError("MatchCriticAgent requires job_profile.")
+        if optimized_resume is None:
+            raise ValueError("MatchCriticAgent requires optimized_resume.")
+        if original_resume is None:
+            raise ValueError("MatchCriticAgent requires original_resume.")
 
         user_prompt = f"""You are a strict reviewer.
 
@@ -49,17 +56,17 @@ Rules:
 
 JOB REQUIREMENTS (missing):
 Must-have missing:
-- """ + "\n- ".join(missing_must) + """
+- """ + "\n- ".join(map(str, missing_must)) + """
 
 Nice-to-have missing:
-- """ + "\n- ".join(missing_nice) + f"""
+- """ + "\n- ".join(map(str, missing_nice)) + f"""
 
 ORIGINAL RESUME (truth source):
 {original_resume}
 
 CURRENT OPTIMIZED RESUME:
 {optimized_resume}
-"""
+""".strip()
 
         data = await self.llm.chat_json(self.system_prompt, user_prompt, temperature=0.0)
         notes = data.get("critic_notes", [])
@@ -67,7 +74,7 @@ CURRENT OPTIMIZED RESUME:
             notes = []
 
         self.tracer.add_step(
-            thought="I reviewed missing requirements and proposed truthful fixes.",
+            thought="Reviewed missing requirements and proposed truthful fixes.",
             action="llm_chat_json",
             observation=f"critic_notes={len(notes)}",
         )

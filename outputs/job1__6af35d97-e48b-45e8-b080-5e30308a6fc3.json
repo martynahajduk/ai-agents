@@ -1,0 +1,671 @@
+{
+  "job_file": "job1.txt",
+  "trace_id": "6af35d97-e48b-45e8-b080-5e30308a6fc3",
+  "job_profile": {
+    "title": "Analytics Engineer",
+    "company": "Lighthouse",
+    "seniority": "2–4 years of experience",
+    "must_have_requirements": [
+      {
+        "name": "2-4 years of experience in Business Intelligence, Data Engineering, or Analytics",
+        "category": "experience",
+        "must_have": true
+      },
+      {
+        "name": "Advanced proficiency in SQL and experience working with large-scale datasets",
+        "category": "hard_skill",
+        "must_have": true
+      },
+      {
+        "name": "Hands-on experience with BI/visualization tools (Looker, Retool, Tableau, Power BI, or similar)",
+        "category": "hard_skill",
+        "must_have": true
+      },
+      {
+        "name": "Familiarity with ETL tools and pipeline orchestration (Airflow, dbt, Fivetran)",
+        "category": "hard_skill",
+        "must_have": true
+      },
+      {
+        "name": "Strong analytical thinking, attention to detail, and ability to explain insights to non-technical stakeholders",
+        "category": "soft_skill",
+        "must_have": true
+      },
+      {
+        "name": "Proactive attitude and drive to improve systems/processes",
+        "category": "soft_skill",
+        "must_have": true
+      }
+    ],
+    "nice_to_have_requirements": [
+      {
+        "name": "Experience with Python",
+        "category": "experience",
+        "must_have": false
+      },
+      {
+        "name": "Experience with BigQuery, Tinybird, or Google Cloud Platform (GCP)",
+        "category": "experience",
+        "must_have": false
+      },
+      {
+        "name": "Knowledge of customer onboarding/support/account management processes",
+        "category": "education",
+        "must_have": false
+      }
+    ],
+    "raw_posting": "Analytics Engineer — Lighthouse\nLocation: Brussels Region, Belgium (Hybrid) | Full-time\n\nAbout the job\nAt Lighthouse, we’re on a mission to disrupt commercial strategy for the hospitality industry. Our commercial platform takes complexity out of data, empowering businesses with actionable insights, advanced pricing tools, and business intelligence to unlock revenue potential.\n\nWhat you will do\nAs an Analytics Engineer within our Data & Analytics team, you will transform data into actionable insights that drive strategic objectives. You will work closely with internal data warehousing and cross-functional teams (Customer Success, Sales, Product, Finance) to uncover trends, streamline workflows, and improve service delivery.\n\nResponsibilities\n- Develop and maintain data pipelines and ETL workflows feeding operational dashboards.\n- Design and optimize data models to measure KPIs across teams (activation time, case resolution, upsell pipeline, product usage).\n- Build automated reports and visualizations for day-to-day decision-making and strategic planning.\n- Partner with Operations leadership to automate and improve workflows using data.\n- Support Customer Success and Sales with ad hoc analysis.\n- Maintain data quality, ensure consistency across sources, and document reporting standards.\n- Act as the go-to person for operational analytics and insights.\n\nWho you are\nMust-have\n- 2–4 years of experience in Business Intelligence, Data Engineering, or Analytics (ideally SaaS / tech / fast-paced environments).\n- Advanced proficiency in SQL and experience working with large-scale datasets.\n- Hands-on experience with BI/visualization tools (Looker, Retool, Tableau, Power BI, or similar).\n- Familiarity with ETL tools and pipeline orchestration (Airflow, dbt, Fivetran).\n- Strong analytical thinking, attention to detail, and ability to explain insights to non-technical stakeholders.\n- Proactive attitude and drive to improve systems/processes.\n\nNice-to-have\n- Experience with Python.\n- Experience with BigQuery, Tinybird, or Google Cloud Platform (GCP).\n- Knowledge of customer onboarding/support/account management processes.\n\nBenefits\n- Flexible working environment, flexible time off.\n- Lunch vouchers / eco vouchers.\n- Health insurance and pension funding.\n"
+  },
+  "optimized_resume_output": {
+    "original_resume": "MARTYNA HAJDUK\nPOWER BI DEVELOPER | JUNIOR DATA & BI ANALYST\nSUMMARY\nMotivated and detail-oriented Applied Computer Science student with hands-on experience in\nBusiness Intelligence and data analytics. Skilled in developing Power BI dashboards, working with\nSQL-based data warehouses, and applying analytical techniques to deliver actionable insights.\nEager to grow as a Data & BI Analyst by combining strong technical expertise with a passion for\nturning complex datasets into clear business value.\nEDUCATION\nAntwerp, Belgium\nBachelor’s in Applied Computer Science (English Program)\nKarel de Grote University of Applied Sciences and Arts\nAntwerp, Belgium\nSep 2023 - Jun 2026\n\nPROFESSIONAL EXPERIENCE\nLogistics & Administrative Assistant\nGosselin Group, Antwerp, Belgium\nAssist in coordinating transport planning and trip logistics, maintain accurate transport and CRM\nrecords, and support internal communication and documentation to ensure smooth daily operations.\nJul 2025 - Present\nPower BI Developer\nGosselin Group, Antwerp, Belgium\nDevelop and maintain dashboards and reports in Power BI to support data-driven decision-making,\ncollaborate with the BI team on testing and documentation, and gain hands-on experience in data\nwarehousing, SQL analysis, and business intelligence workflows.\nSep 2025 - Present\nTECHNICAL SKILLS\nProgramming Languages: Java, JavaScript, Python, C, SQL\nBackend & Frameworks: Spring Boot, Spring Security, Hibernate, JPA, JDBC, REST API, Flask,\nNode.js, JavaFX\nWeb Development: HTML, CSS, Bootstrap, Thymeleaf\nDatabases: Relational (PostgreSQL), Document (MongoDB), Graph (Neo4j)\nData Analysis & Machine Learning: Pandas, Scikit-learn, Apache Spark, Exploratory & Predictive\nData Analysis, Model Training, Data Visualization (Matplotlib, Seaborn), Power BI Desktop (report\nbuilding and dashboarding)\nSoftware Engineering Practices: Requirements Engineering, Domain Modeling, UML & Design\nDiagrams, GRASP principles, SOLID principles, Gang of Four design patterns, Integration Testing,\nUnit Testing (JUnit, Mockito)\nInfrastructure: Linux (Debian, Ubuntu, AlmaLinux), Bash scripting (variables, loops, conditionals,\nfunctions, regex), Docker, Git, GitLab CI/CD, DNS configuration and principles, network\nprotocols, Microsoft Azure Virtual Machines (provisioning and deployment)\nTECHNICAL PROJECTS\nPetPal - Smart Hamster Feeder\nJava, Spring Boot, Thymeleaf, Hibernate, PostgreSQL, Arduino (C), Python, Flask, Pandas, Scikitlearn\nFull-stack system for automatic hamster feeding, with real-time control (Spring Boot + HTML) and\nArduino integration. Includes Python module for feeding data analysis, anomaly detection, and\nvisualizations.\nSep 2024 - Dec 2024\nBooking Managment System Application\nJava, Spring Boot, Spring Security, JavaScript, Node.js (build tooling), REST API, Hibernate,\nPostgreSQL, Docker, JUnit, Mockito\nDeveloped a Hotel Guest Management System with RESTful APIs, enabling efficient management\nof hotels, rooms, and guests. Implemented data persistence using Hibernate and PostgreSQL, with\ncontainerization via Docker for deployment. Added security with Spring Security, including\nCORS/CSRF protection and input validation. Implemented comprehensive testing and integration\ntests. Integrated a Node.js-based frontend build system. Built and managed the project using\nGradle.\nSep 2024 - Jun 2025\n/martynahajduk\neVALeBike – Test Bench & Cloud-Based Management System\nJava, Spring Boot, Spring Security, JavaScript, REST API, Hibernate, PostgreSQL, Docker, JUnit,\nMockito, Miscrosoft Azure\nDeveloping a web platform to manage and monitor smart test benches for electric bicycles. The\napp aims to support diagnostics, data storage, and test reporting for technicians, admins, and\ncustomers in bike service environments. Deployed on Azure Virtual Machines with secure HTTPS\naccess, DNS routing, and data stored in an Azure-hosted PostgreSQL database.\nFeb 2025 - Jun 2025\nShared Bicycle Data Warehouse\nPostgreSQL, SQL, ETL, Apache Spark, Data Modeling, Neo4j, MongoDB, Power BI\nDesigned a star-schema warehouse for a smart bike-sharing system. Integrated rides, locks,\nstations, and weather data. Built ETL processes and applied SCD to track vehicle and gear\nconfiguration changes over time. Used Power BI for reporting, Neo4j for graph queries, and\nMongoDB for unstructured data analysis.\nFeb 2025 - Jun 2025\nLANGUAGES\nPolish – Native\nEnglish – Fluent (C1)\nDutch – Intermediate (A2) – Certificate in Dutch as a Second Language (Level 1)\nSOFT SKILLS\nAdaptability\nInterpersonal Skills\nTime Managment\nFast Learner\nTeamwork and Communication\nCreativity\nStress Managment\nPersistence and Patience\nStudent Ambassador (UniBuddy)\nKarel de Grote University of Applied Sciences and Arts, Antwerp, Belgium\nServe as a UniBuddy Student Ambassador, assisting prospective students by providing insights into\nuniversity programs and student life, enhancing communication and leadership skills.\nDec 2024 - Present\nEXTRACURRICULAR ACTIVITIES\nAmbassador - Core Member\nNorth Star AGI, Antwerp, Belgium\nCollaborating with universities and student organizations, and organizing events and hackathons to\npromote AI and robotics.\nJul 2025 - Present",
+    "optimized_resume": "Here is the rewritten resume:\n\nMARTYNA HAJDUK\nPOWER BI DEVELOPER | JUNIOR DATA & BI ANALYST\n\n**SUMMARY**\nMotivated and detail-oriented Applied Computer Science student with hands-on experience in Business Intelligence and data analytics.\n\n**EDUCATION**\nAntwerp, Belgium\nBachelor’s in Applied Computer Science (English Program)\nKarel de Grote University of Applied Sciences and Arts\nSep 2023 - Jun 2026\n\n**PROFESSIONAL EXPERIENCE**\n\n* Power BI Developer, Gosselin Group (Sep 2025 - Present)\n\t+ Developed and maintained dashboards and reports in Power BI to support data-driven decision-making\n\t+ Collaborated with the BI team on testing and documentation\n\t+ Gained hands-on experience in data warehousing, SQL analysis, and business intelligence workflows\n\n**TECHNICAL SKILLS**\n\n* Programming Languages: Python, Java, JavaScript, C, SQL\n* Data Analysis & Machine Learning: Pandas, Scikit-learn, Apache Spark, Power BI Desktop (report building and dashboarding)\n* Databases: Relational (PostgreSQL), Document (MongoDB), Graph (Neo4j)\n\n**PROJECTS**\n\n* Shared Bicycle Data Warehouse (Feb 2025 - Jun 2025)\n\t+ Designed a star-schema warehouse for a smart bike-sharing system\n\t+ Integrated rides, locks, stations, and weather data\n\t+ Built ETL processes and applied SCD to track vehicle and gear configuration changes over time\n\t+ Used Power BI for reporting, Neo4j for graph queries, and MongoDB for unstructured data analysis\n\n**LANGUAGES**\n\n* Polish – Native\n* English – Fluent (C1)\n* Dutch – Intermediate (A2) – Certificate in Dutch as a Second Language (Level 1)\n\n**SOFT SKILLS**\n\n* Adaptability\n* Interpersonal Skills\n* Time Managment\n* Fast Learner\n* Teamwork and Communication\n* Creativity\n* Stress Managment\n* Persistence and Patience\n\nHere is the rewritten resume in JSON format:\n\n{\n\"summary\": \"Motivated and detail-oriented Applied Computer Science student with hands-on experience in Business Intelligence and data analytics.\",\n\"education\": [\n{\n\"name\": \"Bachelor’s in Applied Computer Science (English Program)\",\n\"university\": \"Karel de Grote University of Applied Sciences and Arts\",\n\"dates\": [\"Sep 2023\", \"Jun 2026\"]\n}\n],\n\"professional_experience\": [\n{\n\"job\": \"Power BI Developer, Gosselin Group\",\n\"dates\": [\"Sep 2025\", \"Present\"],\n\"description\": [\n\"Developed and maintained dashboards and reports in Power BI to support data-driven decision-making\",\n\"Collaborated with the BI team on testing and documentation\",\n\"Gained hands-on experience in data warehousing, SQL analysis, and business intelligence workflows\"\n]\n}\n],\n\"technical_skills\": [\n\"Programming Languages: Python, Java, JavaScript, C, SQL\",\n\"Data Analysis & Machine Learning: Pandas, Scikit-learn, Apache Spark, Power BI Desktop (report building and dashboarding)\",\n\"Databases: Relational (PostgreSQL), Document (MongoDB), Graph (Neo4j)\"\n],\n\"projects\": [\n{\n\"name\": \"Shared Bicycle Data Warehouse\",\n\"dates\": [\"Feb 2025\", \"Jun 2025\"],\n\"description\": [\n\"Designed a star-schema warehouse for a smart bike-sharing system\",\n\"Integrated rides, locks, stations, and weather data\",\n\"Built ETL processes and applied SCD to track vehicle and gear configuration changes over time\",\n\"Used Power BI for reporting, Neo4j for graph queries, and MongoDB for unstructured data analysis\"\n]\n}\n],\n\"languages\": [\n{\n\"name\": \"Polish\",\n\"level\": \"Native\"\n},\n{\n\"name\": \"English\",\n\"level\": \"Fluent (C1)\"\n},\n{\n\"name\": \"Dutch\",\n\"level\": \"Intermediate (A2) – Certificate in Dutch as a Second Language (Level 1)\"\n}\n],\n\"soft_skills\": [\n\"Adaptability\",\n\"Interpersonal Skills\",\n\"Time Managment\",\n\"Fast Learner\",\n\"Teamwork and Communication\",\n\"Creativity\",\n\"Stress Managment\",\n\"Persistence and Patience\"\n]\n}",
+    "match_result_before": {
+      "overall_score": 53.91,
+      "must_have_coverage": 50.83,
+      "nice_to_have_coverage": 61.11,
+      "details": [
+        {
+          "requirement": {
+            "name": "2-4 years of experience in Business Intelligence, Data Engineering, or Analytics",
+            "category": "experience",
+            "must_have": true
+          },
+          "covered_by": [
+            "POWER BI DEVELOPER | JUNIOR DATA & BI ANALYST",
+            "Motivated and detail-oriented Applied Computer Science student with hands-on experience in"
+          ],
+          "coverage_score": 0.6363636363636364
+        },
+        {
+          "requirement": {
+            "name": "Advanced proficiency in SQL and experience working with large-scale datasets",
+            "category": "hard_skill",
+            "must_have": true
+          },
+          "covered_by": [
+            "Motivated and detail-oriented Applied Computer Science student with hands-on experience in",
+            "Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with"
+          ],
+          "coverage_score": 0.7
+        },
+        {
+          "requirement": {
+            "name": "Hands-on experience with BI/visualization tools (Looker, Retool, Tableau, Power BI, or similar)",
+            "category": "hard_skill",
+            "must_have": true
+          },
+          "covered_by": [
+            "POWER BI DEVELOPER | JUNIOR DATA & BI ANALYST",
+            "Motivated and detail-oriented Applied Computer Science student with hands-on experience in"
+          ],
+          "coverage_score": 0.5384615384615384
+        },
+        {
+          "requirement": {
+            "name": "Familiarity with ETL tools and pipeline orchestration (Airflow, dbt, Fivetran)",
+            "category": "hard_skill",
+            "must_have": true
+          },
+          "covered_by": [
+            "Motivated and detail-oriented Applied Computer Science student with hands-on experience in",
+            "Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with"
+          ],
+          "coverage_score": 0.3
+        },
+        {
+          "requirement": {
+            "name": "Strong analytical thinking, attention to detail, and ability to explain insights to non-technical stakeholders",
+            "category": "soft_skill",
+            "must_have": true
+          },
+          "covered_by": [
+            "Motivated and detail-oriented Applied Computer Science student with hands-on experience in",
+            "Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with"
+          ],
+          "coverage_score": 0.5
+        },
+        {
+          "requirement": {
+            "name": "Proactive attitude and drive to improve systems/processes",
+            "category": "soft_skill",
+            "must_have": true
+          },
+          "covered_by": [
+            "Motivated and detail-oriented Applied Computer Science student with hands-on experience in",
+            "Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with"
+          ],
+          "coverage_score": 0.375
+        },
+        {
+          "requirement": {
+            "name": "Experience with Python",
+            "category": "experience",
+            "must_have": false
+          },
+          "covered_by": [
+            "Motivated and detail-oriented Applied Computer Science student with hands-on experience in",
+            "Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with"
+          ],
+          "coverage_score": 1.0
+        },
+        {
+          "requirement": {
+            "name": "Experience with BigQuery, Tinybird, or Google Cloud Platform (GCP)",
+            "category": "experience",
+            "must_have": false
+          },
+          "covered_by": [
+            "Motivated and detail-oriented Applied Computer Science student with hands-on experience in",
+            "Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with"
+          ],
+          "coverage_score": 0.3333333333333333
+        },
+        {
+          "requirement": {
+            "name": "Knowledge of customer onboarding/support/account management processes",
+            "category": "education",
+            "must_have": false
+          },
+          "covered_by": [
+            "Karel de Grote University of Applied Sciences and Arts",
+            "records, and support internal communication and documentation to ensure smooth daily operations."
+          ],
+          "coverage_score": 0.5
+        }
+      ]
+    },
+    "match_result_after": {
+      "overall_score": 50.39,
+      "must_have_coverage": 50.95,
+      "nice_to_have_coverage": 49.07,
+      "details": [
+        {
+          "requirement": {
+            "name": "2-4 years of experience in Business Intelligence, Data Engineering, or Analytics",
+            "category": "experience",
+            "must_have": true
+          },
+          "covered_by": [
+            "Here is the rewritten resume in JSON format:",
+            "\"summary\": \"Motivated and detail-oriented Applied Computer Science student with hands-on experience in Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with SQL-based data warehouses, and applying analytical techniques to deliver actionable insights.\","
+          ],
+          "coverage_score": 0.5454545454545454
+        },
+        {
+          "requirement": {
+            "name": "Advanced proficiency in SQL and experience working with large-scale datasets",
+            "category": "hard_skill",
+            "must_have": true
+          },
+          "covered_by": [
+            "Here is the rewritten resume in JSON format:",
+            "\"summary\": \"Motivated and detail-oriented Applied Computer Science student with hands-on experience in Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with SQL-based data warehouses, and applying analytical techniques to deliver actionable insights.\","
+          ],
+          "coverage_score": 0.6
+        },
+        {
+          "requirement": {
+            "name": "Hands-on experience with BI/visualization tools (Looker, Retool, Tableau, Power BI, or similar)",
+            "category": "hard_skill",
+            "must_have": true
+          },
+          "covered_by": [
+            "\"summary\": \"Motivated and detail-oriented Applied Computer Science student with hands-on experience in Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with SQL-based data warehouses, and applying analytical techniques to deliver actionable insights.\",",
+            "\"experience\": ["
+          ],
+          "coverage_score": 0.46153846153846156
+        },
+        {
+          "requirement": {
+            "name": "Familiarity with ETL tools and pipeline orchestration (Airflow, dbt, Fivetran)",
+            "category": "hard_skill",
+            "must_have": true
+          },
+          "covered_by": [
+            "\"summary\": \"Motivated and detail-oriented Applied Computer Science student with hands-on experience in Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with SQL-based data warehouses, and applying analytical techniques to deliver actionable insights.\",",
+            "\"institution\": \"Karel de Grote University of Applied Sciences and Arts\","
+          ],
+          "coverage_score": 0.2
+        },
+        {
+          "requirement": {
+            "name": "Strong analytical thinking, attention to detail, and ability to explain insights to non-technical stakeholders",
+            "category": "soft_skill",
+            "must_have": true
+          },
+          "covered_by": [
+            "\"summary\": \"Motivated and detail-oriented Applied Computer Science student with hands-on experience in Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with SQL-based data warehouses, and applying analytical techniques to deliver actionable insights.\",",
+            "\"institution\": \"Karel de Grote University of Applied Sciences and Arts\","
+          ],
+          "coverage_score": 1.0
+        },
+        {
+          "requirement": {
+            "name": "Proactive attitude and drive to improve systems/processes",
+            "category": "soft_skill",
+            "must_have": true
+          },
+          "covered_by": [
+            "\"summary\": \"Motivated and detail-oriented Applied Computer Science student with hands-on experience in Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with SQL-based data warehouses, and applying analytical techniques to deliver actionable insights.\",",
+            "\"institution\": \"Karel de Grote University of Applied Sciences and Arts\","
+          ],
+          "coverage_score": 0.25
+        },
+        {
+          "requirement": {
+            "name": "Experience with Python",
+            "category": "experience",
+            "must_have": false
+          },
+          "covered_by": [
+            "\"summary\": \"Motivated and detail-oriented Applied Computer Science student with hands-on experience in Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with SQL-based data warehouses, and applying analytical techniques to deliver actionable insights.\",",
+            "\"experience\": ["
+          ],
+          "coverage_score": 1.0
+        },
+        {
+          "requirement": {
+            "name": "Experience with BigQuery, Tinybird, or Google Cloud Platform (GCP)",
+            "category": "experience",
+            "must_have": false
+          },
+          "covered_by": [
+            "\"summary\": \"Motivated and detail-oriented Applied Computer Science student with hands-on experience in Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with SQL-based data warehouses, and applying analytical techniques to deliver actionable insights.\",",
+            "\"experience\": ["
+          ],
+          "coverage_score": 0.2222222222222222
+        },
+        {
+          "requirement": {
+            "name": "Knowledge of customer onboarding/support/account management processes",
+            "category": "education",
+            "must_have": false
+          },
+          "covered_by": [
+            "\"institution\": \"Karel de Grote University of Applied Sciences and Arts\",",
+            "\"Develop and maintain dashboards and reports in Power BI to support data-driven decision-making\","
+          ],
+          "coverage_score": 0.25
+        }
+      ]
+    },
+    "explanation": "Match score changed from 53.9 to 44.8 (-9.1). Must-have coverage: 50.8 → 41.1. Nice-to-have coverage: 61.1 → 53.2."
+  },
+  "match_before": {
+    "overall_score": 53.91,
+    "must_have_coverage": 50.83,
+    "nice_to_have_coverage": 61.11,
+    "details": [
+      {
+        "requirement": {
+          "name": "2-4 years of experience in Business Intelligence, Data Engineering, or Analytics",
+          "category": "experience",
+          "must_have": true
+        },
+        "covered_by": [
+          "POWER BI DEVELOPER | JUNIOR DATA & BI ANALYST",
+          "Motivated and detail-oriented Applied Computer Science student with hands-on experience in"
+        ],
+        "coverage_score": 0.6363636363636364
+      },
+      {
+        "requirement": {
+          "name": "Advanced proficiency in SQL and experience working with large-scale datasets",
+          "category": "hard_skill",
+          "must_have": true
+        },
+        "covered_by": [
+          "Motivated and detail-oriented Applied Computer Science student with hands-on experience in",
+          "Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with"
+        ],
+        "coverage_score": 0.7
+      },
+      {
+        "requirement": {
+          "name": "Hands-on experience with BI/visualization tools (Looker, Retool, Tableau, Power BI, or similar)",
+          "category": "hard_skill",
+          "must_have": true
+        },
+        "covered_by": [
+          "POWER BI DEVELOPER | JUNIOR DATA & BI ANALYST",
+          "Motivated and detail-oriented Applied Computer Science student with hands-on experience in"
+        ],
+        "coverage_score": 0.5384615384615384
+      },
+      {
+        "requirement": {
+          "name": "Familiarity with ETL tools and pipeline orchestration (Airflow, dbt, Fivetran)",
+          "category": "hard_skill",
+          "must_have": true
+        },
+        "covered_by": [
+          "Motivated and detail-oriented Applied Computer Science student with hands-on experience in",
+          "Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with"
+        ],
+        "coverage_score": 0.3
+      },
+      {
+        "requirement": {
+          "name": "Strong analytical thinking, attention to detail, and ability to explain insights to non-technical stakeholders",
+          "category": "soft_skill",
+          "must_have": true
+        },
+        "covered_by": [
+          "Motivated and detail-oriented Applied Computer Science student with hands-on experience in",
+          "Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with"
+        ],
+        "coverage_score": 0.5
+      },
+      {
+        "requirement": {
+          "name": "Proactive attitude and drive to improve systems/processes",
+          "category": "soft_skill",
+          "must_have": true
+        },
+        "covered_by": [
+          "Motivated and detail-oriented Applied Computer Science student with hands-on experience in",
+          "Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with"
+        ],
+        "coverage_score": 0.375
+      },
+      {
+        "requirement": {
+          "name": "Experience with Python",
+          "category": "experience",
+          "must_have": false
+        },
+        "covered_by": [
+          "Motivated and detail-oriented Applied Computer Science student with hands-on experience in",
+          "Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with"
+        ],
+        "coverage_score": 1.0
+      },
+      {
+        "requirement": {
+          "name": "Experience with BigQuery, Tinybird, or Google Cloud Platform (GCP)",
+          "category": "experience",
+          "must_have": false
+        },
+        "covered_by": [
+          "Motivated and detail-oriented Applied Computer Science student with hands-on experience in",
+          "Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with"
+        ],
+        "coverage_score": 0.3333333333333333
+      },
+      {
+        "requirement": {
+          "name": "Knowledge of customer onboarding/support/account management processes",
+          "category": "education",
+          "must_have": false
+        },
+        "covered_by": [
+          "Karel de Grote University of Applied Sciences and Arts",
+          "records, and support internal communication and documentation to ensure smooth daily operations."
+        ],
+        "coverage_score": 0.5
+      }
+    ]
+  },
+  "match_after": {
+    "overall_score": 50.39,
+    "must_have_coverage": 50.95,
+    "nice_to_have_coverage": 49.07,
+    "details": [
+      {
+        "requirement": {
+          "name": "2-4 years of experience in Business Intelligence, Data Engineering, or Analytics",
+          "category": "experience",
+          "must_have": true
+        },
+        "covered_by": [
+          "Here is the rewritten resume in JSON format:",
+          "\"summary\": \"Motivated and detail-oriented Applied Computer Science student with hands-on experience in Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with SQL-based data warehouses, and applying analytical techniques to deliver actionable insights.\","
+        ],
+        "coverage_score": 0.5454545454545454
+      },
+      {
+        "requirement": {
+          "name": "Advanced proficiency in SQL and experience working with large-scale datasets",
+          "category": "hard_skill",
+          "must_have": true
+        },
+        "covered_by": [
+          "Here is the rewritten resume in JSON format:",
+          "\"summary\": \"Motivated and detail-oriented Applied Computer Science student with hands-on experience in Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with SQL-based data warehouses, and applying analytical techniques to deliver actionable insights.\","
+        ],
+        "coverage_score": 0.6
+      },
+      {
+        "requirement": {
+          "name": "Hands-on experience with BI/visualization tools (Looker, Retool, Tableau, Power BI, or similar)",
+          "category": "hard_skill",
+          "must_have": true
+        },
+        "covered_by": [
+          "\"summary\": \"Motivated and detail-oriented Applied Computer Science student with hands-on experience in Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with SQL-based data warehouses, and applying analytical techniques to deliver actionable insights.\",",
+          "\"experience\": ["
+        ],
+        "coverage_score": 0.46153846153846156
+      },
+      {
+        "requirement": {
+          "name": "Familiarity with ETL tools and pipeline orchestration (Airflow, dbt, Fivetran)",
+          "category": "hard_skill",
+          "must_have": true
+        },
+        "covered_by": [
+          "\"summary\": \"Motivated and detail-oriented Applied Computer Science student with hands-on experience in Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with SQL-based data warehouses, and applying analytical techniques to deliver actionable insights.\",",
+          "\"institution\": \"Karel de Grote University of Applied Sciences and Arts\","
+        ],
+        "coverage_score": 0.2
+      },
+      {
+        "requirement": {
+          "name": "Strong analytical thinking, attention to detail, and ability to explain insights to non-technical stakeholders",
+          "category": "soft_skill",
+          "must_have": true
+        },
+        "covered_by": [
+          "\"summary\": \"Motivated and detail-oriented Applied Computer Science student with hands-on experience in Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with SQL-based data warehouses, and applying analytical techniques to deliver actionable insights.\",",
+          "\"institution\": \"Karel de Grote University of Applied Sciences and Arts\","
+        ],
+        "coverage_score": 1.0
+      },
+      {
+        "requirement": {
+          "name": "Proactive attitude and drive to improve systems/processes",
+          "category": "soft_skill",
+          "must_have": true
+        },
+        "covered_by": [
+          "\"summary\": \"Motivated and detail-oriented Applied Computer Science student with hands-on experience in Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with SQL-based data warehouses, and applying analytical techniques to deliver actionable insights.\",",
+          "\"institution\": \"Karel de Grote University of Applied Sciences and Arts\","
+        ],
+        "coverage_score": 0.25
+      },
+      {
+        "requirement": {
+          "name": "Experience with Python",
+          "category": "experience",
+          "must_have": false
+        },
+        "covered_by": [
+          "\"summary\": \"Motivated and detail-oriented Applied Computer Science student with hands-on experience in Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with SQL-based data warehouses, and applying analytical techniques to deliver actionable insights.\",",
+          "\"experience\": ["
+        ],
+        "coverage_score": 1.0
+      },
+      {
+        "requirement": {
+          "name": "Experience with BigQuery, Tinybird, or Google Cloud Platform (GCP)",
+          "category": "experience",
+          "must_have": false
+        },
+        "covered_by": [
+          "\"summary\": \"Motivated and detail-oriented Applied Computer Science student with hands-on experience in Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with SQL-based data warehouses, and applying analytical techniques to deliver actionable insights.\",",
+          "\"experience\": ["
+        ],
+        "coverage_score": 0.2222222222222222
+      },
+      {
+        "requirement": {
+          "name": "Knowledge of customer onboarding/support/account management processes",
+          "category": "education",
+          "must_have": false
+        },
+        "covered_by": [
+          "\"institution\": \"Karel de Grote University of Applied Sciences and Arts\",",
+          "\"Develop and maintain dashboards and reports in Power BI to support data-driven decision-making\","
+        ],
+        "coverage_score": 0.25
+      }
+    ]
+  },
+  "cover_letter": "Dear Hiring Manager,\n\nI am thrilled to apply for the Analytics Engineer position at Lighthouse, where I can leverage my passion for data analysis and business intelligence to drive strategic objectives.\n\nAs an Applied Computer Science student with hands-on experience in Business Intelligence and data analytics, I believe my skills align well with your requirements. In my current role as Power BI Developer at Gosselin Group, I have developed dashboards and reports that support data-driven decision-making. I am confident that my proficiency in SQL, experience working with large-scale datasets, and hands-on experience with BI/visualization tools (such as Power BI) make me a strong candidate for this position.\n\nIn addition to my technical skills, I possess strong analytical thinking, attention to detail, and the ability to explain insights to non-technical stakeholders. My experience in developing data pipelines and ETL workflows feeding operational dashboards will enable me to hit the ground running at Lighthouse.\n\nI am particularly drawn to this role because of the opportunity to work closely with cross-functional teams (Customer Success, Sales, Product, Finance) to uncover trends, streamline workflows, and improve service delivery. My experience in collaborating with the BI team on testing and documentation has prepared me for the teamwork and communication aspects of this position.\n\nAs a detail-oriented individual with a proactive attitude and drive to improve systems/processes, I am excited about the prospect of joining Lighthouse's Data & Analytics team. I am confident that my skills, experience, and passion for data analysis make me an ideal candidate for this role.\n\nThank you for considering my application. I would be thrilled to discuss my qualifications further and explain in greater detail why I am the perfect fit for this position.\n\nSincerely,\nMartynga Hajduk",
+  "interview_prep": {
+    "questions": [
+      "Can you walk me through your experience with SQL and large-scale datasets?",
+      "How do you stay up-to-date with new BI/visualization tools and trends?",
+      "Describe a time when you had to troubleshoot an issue with ETL workflows. How did you resolve it?",
+      "What's your approach to optimizing data models for measuring KPIs across teams?",
+      "Can you give an example of a project where you used automated reports and visualizations for day-to-day decision-making?",
+      "How do you prioritize and manage multiple projects or tasks with competing deadlines?",
+      "Describe your experience working with cross-functional teams (Customer Success, Sales, Product, Finance) to uncover trends and improve service delivery.",
+      "What's your go-to approach for maintaining data quality and ensuring consistency across sources?"
+    ],
+    "talking_points": [
+      "Emphasize hands-on experience with SQL and large-scale datasets",
+      "Highlight familiarity with ETL tools and pipeline orchestration (Airflow, dbt, Fivetran)",
+      "Showcase strong analytical thinking and attention to detail",
+      "Mention proactive attitude and drive to improve systems/processes",
+      "Discuss experience working with BI/visualization tools (Looker, Retool, Tableau, Power BI, or similar)"
+    ]
+  },
+  "traces": {
+    "job_analysis": {
+      "agent": "job_analysis",
+      "trace_id": "6af35d97-e48b-45e8-b080-5e30308a6fc3",
+      "total_steps": 2,
+      "steps": [
+        {
+          "step_id": "966225c9-d953-465c-b141-f5e36a7ab375",
+          "step_number": 1,
+          "thought": "Read the posting and extract core requirements.",
+          "action": "analyze_text",
+          "observation": "Job posting length: 2280 characters.",
+          "timestamp": 1766087789.6477168
+        },
+        {
+          "step_id": "d4f8908f-c119-4802-bd30-e3e38ad34ab4",
+          "step_number": 2,
+          "thought": "Structured job profile extracted.",
+          "action": "llm_chat_json",
+          "observation": "Extracted 6 must-have and 3 nice-to-have requirements.",
+          "timestamp": 1766087979.4103913
+        }
+      ]
+    },
+    "resume_optimizer": {
+      "agent": "resume_optimizer",
+      "trace_id": "6af35d97-e48b-45e8-b080-5e30308a6fc3",
+      "total_steps": 6,
+      "steps": [
+        {
+          "step_id": "57dc1d2d-08f2-4022-8f8a-b105566a0678",
+          "step_number": 1,
+          "thought": "Compute match score on the original resume using the shared scoring algorithm.",
+          "action": "compute_match_before",
+          "observation": "Computing keyword-based coverage against requirements.",
+          "timestamp": 1766087979.4136379
+        },
+        {
+          "step_id": "51bc4c4d-77c8-4bd9-b7c4-3d659c2e25d0",
+          "step_number": 2,
+          "thought": "Generate an optimized resume aligned with the job requirements.",
+          "action": "llm_chat",
+          "observation": "Generating optimized resume text.",
+          "timestamp": 1766087979.415659
+        },
+        {
+          "step_id": "a411bf67-ab9f-4c48-8043-264364112d25",
+          "step_number": 3,
+          "thought": "Compute match score again on the optimized resume using the same scoring algorithm.",
+          "action": "compute_match_after",
+          "observation": "Computing coverage after optimization.",
+          "timestamp": 1766088552.8952487
+        },
+        {
+          "step_id": "155da5de-d0ee-4de9-8eff-523d643750fd",
+          "step_number": 4,
+          "thought": "Compute match score on the original resume using the shared scoring algorithm.",
+          "action": "compute_match_before",
+          "observation": "Computing keyword-based coverage against requirements.",
+          "timestamp": 1766089032.1625473
+        },
+        {
+          "step_id": "69204608-a107-46eb-9626-01b269005a7f",
+          "step_number": 5,
+          "thought": "Generate an optimized resume aligned with the job requirements.",
+          "action": "llm_chat",
+          "observation": "Generating optimized resume text.",
+          "timestamp": 1766089032.1636233
+        },
+        {
+          "step_id": "7d148626-b045-488f-8b28-acd85f58ad2c",
+          "step_number": 6,
+          "thought": "Compute match score again on the optimized resume using the same scoring algorithm.",
+          "action": "compute_match_after",
+          "observation": "Computing coverage after optimization.",
+          "timestamp": 1766089575.5144913
+        }
+      ]
+    },
+    "cover_letter": {
+      "agent": "cover_letter_agent",
+      "trace_id": "6af35d97-e48b-45e8-b080-5e30308a6fc3",
+      "total_steps": 2,
+      "steps": [
+        {
+          "step_id": "98bc85ad-a1d1-4235-bb1a-f8a7fdea5d92",
+          "step_number": 1,
+          "thought": "Write a personalized cover letter using job requirements + resume facts only.",
+          "action": "prepare_context",
+          "observation": "Have job_profile=True, resume_chars=3081",
+          "timestamp": 1766089575.517489
+        },
+        {
+          "step_id": "0e2ad96b-6e00-451b-8530-a663852bb106",
+          "step_number": 2,
+          "thought": "Cover letter generated.",
+          "action": "llm_chat",
+          "observation": "Cover letter length: 1899 chars",
+          "timestamp": 1766089940.960561
+        }
+      ]
+    },
+    "interview_prep": {
+      "agent": "interview_prep_agent",
+      "trace_id": "6af35d97-e48b-45e8-b080-5e30308a6fc3",
+      "total_steps": 2,
+      "steps": [
+        {
+          "step_id": "d7030c0f-436e-471f-8080-6190de820338",
+          "step_number": 1,
+          "thought": "Generate questions + talking points based on job requirements and resume facts.",
+          "action": "prepare_context",
+          "observation": "Have job_profile=True, resume_chars=3081",
+          "timestamp": 1766089940.960561
+        },
+        {
+          "step_id": "d7fd7667-e10c-468b-a258-e3a466910b47",
+          "step_number": 2,
+          "thought": "Interview prep generated.",
+          "action": "finalize",
+          "observation": "questions=8, talking_points=5",
+          "timestamp": 1766090270.9114294
+        }
+      ]
+    }
+  },
+  "explanation": "Match score changed from 53.91 to 50.39 (-3.52). Must-have coverage: 50.83 → 50.95. Nice-to-have coverage: 61.11 → 49.07."
+}
