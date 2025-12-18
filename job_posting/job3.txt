@@ -1,0 +1,29 @@
+Data Engineer Intern — Data Platform Team
+Location: Antwerp, Belgium (On-site/Hybrid) | Internship (6 months)
+
+About the job
+We are looking for a Data Engineer Intern to support our data platform. You will assist in building and maintaining ELT pipelines and data models that power company dashboards and analytics products.
+
+Responsibilities
+- Assist in developing ELT workflows and monitoring pipeline runs.
+- Work with dbt to create models, tests, and documentation for analytics datasets.
+- Help improve data quality through validation checks and automated tests.
+- Support ingestion from multiple sources (PostgreSQL, APIs, CSV extracts).
+- Collaborate with analysts to translate reporting needs into reliable datasets.
+
+Must-have
+- Good SQL knowledge and comfort with databases.
+- Basic Python skills (scripting, data processing).
+- Understanding of data warehousing concepts (facts/dimensions, star schema basics).
+- Interest in data quality and reproducible pipelines.
+- Ability to work in a team and communicate progress.
+
+Nice-to-have
+- Familiarity with Airflow (or other orchestration tools).
+- Experience with Git and code reviews.
+- Exposure to cloud platforms (Azure / GCP / AWS).
+
+Benefits
+- Internship allowance.
+- Learning plan and mentorship.
+- Potential full-time offer after internship.

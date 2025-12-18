@@ -1,0 +1,99 @@
+MARTYNA HAJDUK
+POWER BI DEVELOPER | JUNIOR DATA & BI ANALYST
+SUMMARY
+Motivated and detail-oriented Applied Computer Science student with hands-on experience in
+Business Intelligence and data analytics. Skilled in developing Power BI dashboards, working with
+SQL-based data warehouses, and applying analytical techniques to deliver actionable insights.
+Eager to grow as a Data & BI Analyst by combining strong technical expertise with a passion for
+turning complex datasets into clear business value.
+EDUCATION
+Antwerp, Belgium
+Bachelor’s in Applied Computer Science (English Program)
+Karel de Grote University of Applied Sciences and Arts
+Antwerp, Belgium
+Sep 2023 - Jun 2026
+
+PROFESSIONAL EXPERIENCE
+Logistics & Administrative Assistant
+Gosselin Group, Antwerp, Belgium
+Assist in coordinating transport planning and trip logistics, maintain accurate transport and CRM
+records, and support internal communication and documentation to ensure smooth daily operations.
+Jul 2025 - Present
+Power BI Developer
+Gosselin Group, Antwerp, Belgium
+Develop and maintain dashboards and reports in Power BI to support data-driven decision-making,
+collaborate with the BI team on testing and documentation, and gain hands-on experience in data
+warehousing, SQL analysis, and business intelligence workflows.
+Sep 2025 - Present
+TECHNICAL SKILLS
+Programming Languages: Java, JavaScript, Python, C, SQL
+Backend & Frameworks: Spring Boot, Spring Security, Hibernate, JPA, JDBC, REST API, Flask,
+Node.js, JavaFX
+Web Development: HTML, CSS, Bootstrap, Thymeleaf
+Databases: Relational (PostgreSQL), Document (MongoDB), Graph (Neo4j)
+Data Analysis & Machine Learning: Pandas, Scikit-learn, Apache Spark, Exploratory & Predictive
+Data Analysis, Model Training, Data Visualization (Matplotlib, Seaborn), Power BI Desktop (report
+building and dashboarding)
+Software Engineering Practices: Requirements Engineering, Domain Modeling, UML & Design
+Diagrams, GRASP principles, SOLID principles, Gang of Four design patterns, Integration Testing,
+Unit Testing (JUnit, Mockito)
+Infrastructure: Linux (Debian, Ubuntu, AlmaLinux), Bash scripting (variables, loops, conditionals,
+functions, regex), Docker, Git, GitLab CI/CD, DNS configuration and principles, network
+protocols, Microsoft Azure Virtual Machines (provisioning and deployment)
+TECHNICAL PROJECTS
+PetPal - Smart Hamster Feeder
+Java, Spring Boot, Thymeleaf, Hibernate, PostgreSQL, Arduino (C), Python, Flask, Pandas, Scikitlearn
+Full-stack system for automatic hamster feeding, with real-time control (Spring Boot + HTML) and
+Arduino integration. Includes Python module for feeding data analysis, anomaly detection, and
+visualizations.
+Sep 2024 - Dec 2024
+Booking Managment System Application
+Java, Spring Boot, Spring Security, JavaScript, Node.js (build tooling), REST API, Hibernate,
+PostgreSQL, Docker, JUnit, Mockito
+Developed a Hotel Guest Management System with RESTful APIs, enabling efficient management
+of hotels, rooms, and guests. Implemented data persistence using Hibernate and PostgreSQL, with
+containerization via Docker for deployment. Added security with Spring Security, including
+CORS/CSRF protection and input validation. Implemented comprehensive testing and integration
+tests. Integrated a Node.js-based frontend build system. Built and managed the project using
+Gradle.
+Sep 2024 - Jun 2025
+/martynahajduk
+eVALeBike – Test Bench & Cloud-Based Management System
+Java, Spring Boot, Spring Security, JavaScript, REST API, Hibernate, PostgreSQL, Docker, JUnit,
+Mockito, Miscrosoft Azure
+Developing a web platform to manage and monitor smart test benches for electric bicycles. The
+app aims to support diagnostics, data storage, and test reporting for technicians, admins, and
+customers in bike service environments. Deployed on Azure Virtual Machines with secure HTTPS
+access, DNS routing, and data stored in an Azure-hosted PostgreSQL database.
+Feb 2025 - Jun 2025
+Shared Bicycle Data Warehouse
+PostgreSQL, SQL, ETL, Apache Spark, Data Modeling, Neo4j, MongoDB, Power BI
+Designed a star-schema warehouse for a smart bike-sharing system. Integrated rides, locks,
+stations, and weather data. Built ETL processes and applied SCD to track vehicle and gear
+configuration changes over time. Used Power BI for reporting, Neo4j for graph queries, and
+MongoDB for unstructured data analysis.
+Feb 2025 - Jun 2025
+LANGUAGES
+Polish – Native
+English – Fluent (C1)
+Dutch – Intermediate (A2) – Certificate in Dutch as a Second Language (Level 1)
+SOFT SKILLS
+Adaptability
+Interpersonal Skills
+Time Managment
+Fast Learner
+Teamwork and Communication
+Creativity
+Stress Managment
+Persistence and Patience
+Student Ambassador (UniBuddy)
+Karel de Grote University of Applied Sciences and Arts, Antwerp, Belgium
+Serve as a UniBuddy Student Ambassador, assisting prospective students by providing insights into
+university programs and student life, enhancing communication and leadership skills.
+Dec 2024 - Present
+EXTRACURRICULAR ACTIVITIES
+Ambassador - Core Member
+North Star AGI, Antwerp, Belgium
+Collaborating with universities and student organizations, and organizing events and hackathons to
+promote AI and robotics.
+Jul 2025 - Present

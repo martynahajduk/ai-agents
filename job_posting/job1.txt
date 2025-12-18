@@ -1,0 +1,36 @@
+Analytics Engineer — Lighthouse
+Location: Brussels Region, Belgium (Hybrid) | Full-time
+
+About the job
+At Lighthouse, we’re on a mission to disrupt commercial strategy for the hospitality industry. Our commercial platform takes complexity out of data, empowering businesses with actionable insights, advanced pricing tools, and business intelligence to unlock revenue potential.
+
+What you will do
+As an Analytics Engineer within our Data & Analytics team, you will transform data into actionable insights that drive strategic objectives. You will work closely with internal data warehousing and cross-functional teams (Customer Success, Sales, Product, Finance) to uncover trends, streamline workflows, and improve service delivery.
+
+Responsibilities
+- Develop and maintain data pipelines and ETL workflows feeding operational dashboards.
+- Design and optimize data models to measure KPIs across teams (activation time, case resolution, upsell pipeline, product usage).
+- Build automated reports and visualizations for day-to-day decision-making and strategic planning.
+- Partner with Operations leadership to automate and improve workflows using data.
+- Support Customer Success and Sales with ad hoc analysis.
+- Maintain data quality, ensure consistency across sources, and document reporting standards.
+- Act as the go-to person for operational analytics and insights.
+
+Who you are
+Must-have
+- 2–4 years of experience in Business Intelligence, Data Engineering, or Analytics (ideally SaaS / tech / fast-paced environments).
+- Advanced proficiency in SQL and experience working with large-scale datasets.
+- Hands-on experience with BI/visualization tools (Looker, Retool, Tableau, Power BI, or similar).
+- Familiarity with ETL tools and pipeline orchestration (Airflow, dbt, Fivetran).
+- Strong analytical thinking, attention to detail, and ability to explain insights to non-technical stakeholders.
+- Proactive attitude and drive to improve systems/processes.
+
+Nice-to-have
+- Experience with Python.
+- Experience with BigQuery, Tinybird, or Google Cloud Platform (GCP).
+- Knowledge of customer onboarding/support/account management processes.
+
+Benefits
+- Flexible working environment, flexible time off.
+- Lunch vouchers / eco vouchers.
+- Health insurance and pension funding.

@@ -1,0 +1,29 @@
+Product Analytics Engineer — SaaS Company
+Location: Remote (EU) | Full-time
+
+About the job
+We are looking for a Product Analytics Engineer to help build reliable product analytics datasets and reporting. You will define product KPIs, build data models, and support product teams with insights about user behavior and adoption.
+
+Responsibilities
+- Define and maintain product KPIs (activation, retention, engagement).
+- Build analytics datasets and semantic layers that power dashboards.
+- Create dashboards and self-serve reporting for Product and Growth teams.
+- Perform cohort analysis and funnel analysis.
+- Partner with engineering teams to ensure event tracking quality.
+- Document tracking plans, definitions, and datasets.
+
+Must-have
+- Strong SQL and experience with analytics datasets.
+- Experience with BI tools (Looker/Tableau/Power BI).
+- Strong analytical mindset and ability to communicate insights.
+- Familiarity with product metrics, funnels, and cohorts.
+
+Nice-to-have
+- Experience with dbt and data testing.
+- Python for analysis/automation.
+- Experience with event tracking systems (Segment, Snowplow, Amplitude).
+
+What we offer
+- Remote-first culture.
+- Learning budget and conference support.
+- High ownership and impact on product decisions.

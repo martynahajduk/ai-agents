@@ -1,0 +1,30 @@
+Junior Data Analyst — E-commerce Company
+Location: Brussels, Belgium (Hybrid) | Full-time
+
+About the job
+We are a fast-growing e-commerce company looking for a Junior Data Analyst to help translate data into insights for marketing, product, and operations teams. You will work with analysts and engineers to build dashboards, define KPIs, and support decision-making.
+
+Responsibilities
+- Build and maintain dashboards in Power BI or Tableau.
+- Write SQL queries to extract and validate data from a relational database (PostgreSQL).
+- Support weekly reporting (sales, conversion, retention, marketing performance).
+- Help define business metrics and ensure consistent KPI definitions.
+- Perform ad hoc analysis and present findings to stakeholders.
+- Document datasets, dashboards, and reporting logic.
+
+Requirements (Must-have)
+- Strong SQL skills (joins, aggregations, window functions).
+- Experience with a BI tool (Power BI, Tableau, Looker, or similar).
+- Understanding of basic statistics (averages, distributions, correlation, A/B test basics).
+- Strong communication skills; ability to explain results clearly.
+- Attention to detail and willingness to learn.
+
+Nice-to-have
+- Python experience (pandas, basic scripting).
+- Familiarity with ETL concepts and data warehousing basics.
+- Experience working with web analytics (Google Analytics or similar).
+
+What we offer
+- Mentorship and training budget.
+- Hybrid work and flexible hours.
+- Career growth path into Analytics Engineering / Data Science.

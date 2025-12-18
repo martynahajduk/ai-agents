@@ -1,0 +1,29 @@
+BI Engineer — Consulting Firm
+Location: Brussels, Belgium (Hybrid) | Full-time
+
+About the role
+We are hiring a BI Engineer to design dashboards and improve reporting pipelines for enterprise clients. You will work on data modeling, ETL improvements, and stakeholder communication, supporting multiple projects in parallel.
+
+Responsibilities
+- Build interactive dashboards and KPI reporting solutions in Power BI.
+- Design data models for reporting (star schema / semantic layer).
+- Optimize SQL queries and ensure performance and accuracy.
+- Collaborate with data engineers on ETL pipelines and scheduling.
+- Work with business stakeholders to translate requirements into technical specs.
+- Maintain documentation and ensure consistent metric definitions.
+
+Must-have
+- Strong SQL skills and experience with data warehousing concepts.
+- Power BI experience (DAX basics, modeling, visuals, publishing).
+- Understanding of ETL workflows and data quality checks.
+- Strong communication skills and client-facing mindset.
+
+Nice-to-have
+- Azure experience (Azure SQL, Synapse, Data Factory).
+- Knowledge of Tableau or Looker.
+- Python skills for automation (optional).
+
+Benefits
+- Competitive compensation.
+- Training and certification support.
+- Hybrid work and flexible schedule.

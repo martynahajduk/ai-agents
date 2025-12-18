@@ -1,0 +1,10 @@
+POST http://127.0.0.1:8000/optimize HTTP/1.1
+Host: 127.0.0.1:8000
+Content-Type: application/json
+Accept: application/json
+
+{
+  "job_posting": "We are looking for a Junior Python developer with SQL and Docker.",
+  "resume": "MARTYNA HAJDUK\nSkills: Python, SQL, Docker.\nExperience: Small student projects."
+}
+
