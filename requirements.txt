@@ -5,4 +5,3 @@ httpx
 python-dotenv
 ollama
 groq
-# $env:GROQ_API_KEY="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"

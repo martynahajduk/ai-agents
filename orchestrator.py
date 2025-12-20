@@ -28,7 +28,7 @@ class JobApplicationOrchestrator:
     def __init__(self):
         model = os.getenv("OLLAMA_MODEL", "llama3")
         base_url = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
-        self.llm = create_llm(provider="ollama", model=model, base_url=base_url)
+        self.llm = create_llm(provider="ollama", model=model, host=base_url)
 
     async def optimize_application(
             self,

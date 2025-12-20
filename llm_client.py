@@ -1,10 +1,83 @@
 # llm_client.py
-import os
-import json
-from abc import ABC, abstractmethod
-from typing import Optional, Any, Dict
+from __future__ import annotations
 
-from ollama import AsyncClient as OllamaClient
+import json
+import os
+import re
+from abc import ABC, abstractmethod
+from typing import Any, Dict, Optional
+
+from dotenv import load_dotenv
+from ollama import AsyncClient as OllamaAsyncClient
+
+load_dotenv()
+
+_JSON_BLOCK = re.compile(r"```json\s*(.*?)\s*```", re.DOTALL | re.IGNORECASE)
+
+
+def _extract_json_candidate(raw: str) -> str:
+    """
+    Extract JSON from:
+    - raw JSON
+    - ```json ... ```
+    - text that contains a JSON object somewhere inside
+    """
+    raw = (raw or "").strip()
+
+    m = _JSON_BLOCK.search(raw)
+    if m:
+        return m.group(1).strip()
+
+    start = raw.find("{")
+    end = raw.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        return raw[start : end + 1].strip()
+
+    return raw
+
+
+def _escape_control_chars_inside_strings(s: str) -> str:
+    """
+    Fix common "almost JSON" issue:
+    model returns JSON where string values contain literal newlines/tabs.
+    json.loads then fails with 'Invalid control character'.
+
+    We escape control chars only when inside a JSON string literal.
+    """
+    out: list[str] = []
+    in_string = False
+    escape = False
+
+    for ch in s:
+        if escape:
+            out.append(ch)
+            escape = False
+            continue
+
+        if ch == "\\":
+            out.append(ch)
+            escape = True
+            continue
+
+        if ch == '"':
+            out.append(ch)
+            in_string = not in_string
+            continue
+
+        if in_string:
+            if ch == "\n":
+                out.append("\\n")
+                continue
+            if ch == "\r":
+                out.append("\\r")
+                continue
+            if ch == "\t":
+                out.append("\\t")
+                continue
+
+        out.append(ch)
+
+    return "".join(out)
 
 
 class BaseLLMClient(ABC):
@@ -21,35 +94,16 @@ class BaseLLMClient(ABC):
     ) -> Dict[str, Any]:
         """
         Best-effort JSON parsing with retries.
-
-        Many LLMs sometimes wrap JSON in extra text/markdown.
-        This method tries:
-          1) direct json.loads(raw)
-          2) extracting the first {...} block from the response
         """
         last_err: Optional[Exception] = None
 
-        # Small guard to strongly encourage a pure JSON response
         json_guard = "\n\nReturn ONLY valid JSON. No markdown. No extra text."
 
         for _ in range(max_retries + 1):
             try:
                 raw = await self.chat(system_prompt, user_prompt + json_guard, temperature=temperature)
-
-                # 1) Try to parse the whole response as JSON
-                try:
-                    return json.loads(raw)
-                except json.JSONDecodeError:
-                    pass
-
-                # 2) Try to extract the first JSON object {...} from the response
-                start = raw.find("{")
-                end = raw.rfind("}")
-                if start != -1 and end != -1 and end > start:
-                    return json.loads(raw[start : end + 1])
-
-                raise json.JSONDecodeError("No JSON object found", raw, 0)
-
+                candidate = _escape_control_chars_inside_strings(_extract_json_candidate(raw))
+                return json.loads(candidate)
             except Exception as e:
                 last_err = e
 
@@ -58,17 +112,18 @@ class BaseLLMClient(ABC):
 
 class OllamaLLMClient(BaseLLMClient):
     """
-    Async Ollama client.
+    Async Ollama client using the official ollama Python package.
 
-    Defaults:
-      - model: env OLLAMA_MODEL or "llama3"
-      - base_url: env OLLAMA_BASE_URL or "http://127.0.0.1:11434"
+    Env support:
+      - OLLAMA_HOST (your .env uses this)
+      - OLLAMA_MODEL
     """
 
-    def __init__(self, model: str = "llama3", base_url: Optional[str] = None):
-        self.model = model
-        base_url = base_url or os.getenv("OLLAMA_BASE_URL") or "http://127.0.0.1:11434"
-        self.client = OllamaClient(host=base_url)
+    def __init__(self, model: Optional[str] = None, host: Optional[str] = None):
+        self.model = model or os.getenv("OLLAMA_MODEL") or "llama3"
+        # Accept both names just in case (you currently use OLLAMA_HOST)
+        host = host or os.getenv("OLLAMA_HOST") or os.getenv("OLLAMA_BASE_URL") or "http://127.0.0.1:11434"
+        self.client = OllamaAsyncClient(host=host)
 
     async def chat(self, system_prompt: str, user_prompt: str, temperature: float = 0.2) -> str:
         resp = await self.client.chat(
@@ -83,19 +138,21 @@ class OllamaLLMClient(BaseLLMClient):
 
 
 def create_llm(
-    provider: str = "ollama",
+    provider: Optional[str] = None,
     model: Optional[str] = None,
-    base_url: Optional[str] = None,
-    **_ignored: Any,  # Key point: ignore extra kwargs so callers won't crash
+    host: Optional[str] = None,
+    **_ignored: Any,
 ) -> BaseLLMClient:
     """
     Factory function.
-    The orchestrator can pass model/base_url, but if not provided we fall back to env defaults.
+    Your .env:
+      LLM_PROVIDER=ollama
+      OLLAMA_HOST=http://localhost:11434
+      OLLAMA_MODEL=llama3
     """
-    provider = (provider or "ollama").lower()
+    provider = (provider or os.getenv("LLM_PROVIDER") or "ollama").strip().lower()
 
-    if provider == "ollama":
-        model = model or os.getenv("OLLAMA_MODEL") or "llama3"
-        return OllamaLLMClient(model=model, base_url=base_url)
+    if provider != "ollama":
+        raise ValueError(f"Unsupported provider: {provider}. This project is configured for Ollama only.")
 
-    raise ValueError(f"Unsupported provider: {provider}")
+    return OllamaLLMClient(model=model, host=host)

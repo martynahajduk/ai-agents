@@ -94,7 +94,6 @@ def _ensure_job_profile(job_profile: Union[JobProfile, Dict[str, Any]]) -> JobPr
         seniority=job_profile.get("seniority"),
         must_have_requirements=must,
         nice_to_have_requirements=nice,
-        raw_posting=job_profile.get("raw_posting", ""),
     )
 
 

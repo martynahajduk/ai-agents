@@ -52,12 +52,18 @@ class SharedMemory:
     # resume profile (optional if you use it)
     # -------------------------
 
-    def set_resume_profile(self, profile: ResumeProfile) -> None:
+    def set_resume_profile(self, profile: Any) -> None:
         self._store["resume_profile"] = profile
 
-    def get_resume_profile(self) -> Optional[ResumeProfile]:
-        return self._store.get("resume_profile")
-
+    def get_resume_profile(self) -> Optional[Dict[str, Any]]:
+        v = self._store.get("resume_profile")
+        if v is None:
+            return None
+        if is_dataclass(v):
+            return asdict(v)
+        if isinstance(v, dict):
+            return v
+        return {"raw_text": str(v)}
     # -------------------------
     # match scores (before/after)
     # -------------------------

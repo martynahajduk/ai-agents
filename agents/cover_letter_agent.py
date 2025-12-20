@@ -1,78 +1,127 @@
 from __future__ import annotations
 
-from typing import Any, Dict, Optional
+import re
+from typing import Any, Dict
 
 from agents.base import BaseAgent
-from prompts import get_prompt  # ✅ prompt registry / versioning
+from llm_client import BaseLLMClient
+from memory import SharedMemory
+from models import JobProfile
+from prompts import get_prompt
+
+
+def _strip_common_preamble(text: str) -> str:
+    """Remove common LLM preambles like 'Here is ...' to keep outputs clean."""
+    if not text:
+        return text
+
+    t = text.strip()
+    # Remove patterns like: "Here is ...\n\n"
+    t = re.sub(r"\Ahere is[^\n]*\n\s*\n", "", t, flags=re.IGNORECASE)
+
+    # Remove a single leading line like "Here is the cover letter:"
+    lines = t.splitlines()
+    if lines:
+        first = lines[0].strip().lower()
+        if first.startswith("here is") and (first.endswith(":") or first.endswith(".")):
+            t = "\n".join(lines[1:]).lstrip()
+
+    return t
 
 
 class CoverLetterAgent(BaseAgent):
     """
-    Cover Letter Agent.
-    System prompt is versioned in prompts.py.
-    User prompt stays dynamic here (job + resume context).
+    Agent 3 of 4: Cover Letter Generator
+
+    Generates a professional, concise, and truthful cover letter based on:
+    - The job profile (requirements)
+    - The optimized resume (as text)
+    - Structured resume facts stored in memory (if available)
     """
 
-    def __init__(self, llm, memory, trace_id: Optional[str] = None):
-        prompt = get_prompt("v1.1-cover-letter")
-
+    def __init__(
+        self,
+        llm: BaseLLMClient,
+        memory: SharedMemory,
+        trace_id: str | None = None,
+    ):
+        prompt = get_prompt("cover_letter_agent")
         super().__init__(
-            name="cover_letter_agent",
+            name="cover_letter",
             system_prompt=prompt.system,
             llm=llm,
             memory=memory,
             trace_id=trace_id,
         )
 
-    async def run(
-        self,
-        job_profile: Any = None,
-        resume_text: Optional[str] = None,
-        optimized_resume_text: Optional[str] = None,
-        **kwargs: Any,
-    ) -> Dict[str, Any]:
-        resume = resume_text or optimized_resume_text or kwargs.get("resume") or kwargs.get("cv_text")
-        if not resume:
-            raise ValueError("CoverLetterAgent needs resume_text (or optimized_resume_text).")
+    async def run(self, job_profile: JobProfile, resume_text: str) -> Dict[str, Any]:
+        """
+        Generate a cover letter that:
+        - Matches the job posting.
+        - Emphasizes the most relevant skills/experience.
+        - Does NOT invent facts (uses allowed facts constraints).
+        """
 
-        profile = job_profile or kwargs.get("job") or kwargs.get("profile")
+        # Pull structured resume profile from memory if available
+        resume_profile = self.memory.get_resume_profile() or {}
 
-        self.tracer.add_step(
-            thought="Write a personalized cover letter using job requirements + resume facts only.",
-            action="prepare_context",
-            observation=f"Have job_profile={bool(profile)}, resume_chars={len(resume)}",
-        )
+        summary = resume_profile.get("summary", "")
+        experience = resume_profile.get("experience", "")
+        projects = resume_profile.get("projects", "")
+        education = resume_profile.get("education", "")
+        languages = resume_profile.get("languages", "")
+        skills = resume_profile.get("skills", "")
 
-        user_prompt = f"""
-Write a cover letter.
+        allowed_facts = self.memory.get("facts_allowlist", {}) or {}
 
-JOB PROFILE (can be dict or dataclass):
-{profile}
+        must_have = [getattr(r, "name", str(r)) for r in (job_profile.must_have_requirements or [])]
+        nice_to_have = [getattr(r, "name", str(r)) for r in (job_profile.nice_to_have_requirements or [])]
 
-RESUME TEXT:
-{resume}
+        user_prompt = f"""Write a professional cover letter for the following job.
+
+Job title: {job_profile.title}
+Company: {job_profile.company}
+
+Must-have requirements:
+{chr(10).join(f"- {req}" for req in must_have)}
+
+Nice-to-have requirements:
+{chr(10).join(f"- {req}" for req in nice_to_have)}
+
+Candidate context (from resume parsing):
+Summary:
+{summary}
+
+Relevant Experience:
+{experience}
+
+Key Projects:
+{projects}
+
+Education:
+{education}
+
+Languages:
+{languages}
+
+Technical & Soft Skills:
+{skills}
+
+Allowed factual claims (truth constraints):
+{allowed_facts}
+
+Optimized Resume:
+{resume_text}
 
 Rules:
-- Only use facts that appear in the resume.
-- Mention a few matching skills/projects that clearly map to the job.
-- No markdown headings, just the letter text.
-""".strip()
+- Do NOT invent tools, employers, degrees, dates, or achievements.
+- Keep it concise (~200-300 words).
+- Use a confident but not arrogant tone.
+- Return only the final cover letter text (no JSON, no markdown, no preamble).
+"""
 
-        letter = await self.llm.chat(self.system_prompt, user_prompt, temperature=0.4)
+        cover_letter = await self._chat(user_prompt, temperature=0.3, label="cover_letter")
+        clean = _strip_common_preamble(cover_letter).strip()
 
-        self.tracer.add_step(
-            thought="Cover letter generated.",
-            action="llm_chat",
-            observation=f"Cover letter length: {len(letter)} chars",
-        )
-
-        try:
-            self.memory.set_cover_letter(letter)
-        except Exception:
-            pass
-
-        return {
-            "result": letter,
-            "cover_letter": letter,
-            "trace": self.tracer.as_dict(),
-        }
+        # IMPORTANT: orchestrator expects {"result": ...}
+        return {"result": clean, "trace": self.tracer.as_dict()}

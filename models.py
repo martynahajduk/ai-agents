@@ -1,85 +1,65 @@
-# models.py
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 from typing import List, Optional
 
 
-@dataclass
+@dataclass(frozen=True)
 class JobRequirement:
+    """
+    A single requirement extracted from a job posting.
+    """
     name: str
-    category: str  # "hard_skill", "soft_skill", "experience", "education", "other"
+    category: str = "other"
     must_have: bool = True
 
 
-@dataclass
+@dataclass(frozen=True)
 class JobProfile:
+    """
+    Structured representation of a job posting.
+    """
     title: str
-    company: Optional[str]
-    seniority: Optional[str]
+    company: str
+    seniority: Optional[str] = None
     must_have_requirements: List[JobRequirement] = field(default_factory=list)
     nice_to_have_requirements: List[JobRequirement] = field(default_factory=list)
-    raw_posting: str = ""
 
 
-@dataclass
-class ResumeProfile:
-    name: Optional[str]
-    headline: Optional[str]
-    skills: List[str]
-    experiences: List[str]
-    education: List[str]
-    raw_resume: str
-
-
-@dataclass
+@dataclass(frozen=True)
 class MatchDetail:
+    """
+    Explains how (and how well) a specific requirement is covered by the resume.
+    """
     requirement: JobRequirement
-    covered_by: List[str]
-    coverage_score: float  # 0–1
+    covered_by: List[str] = field(default_factory=list)
+    coverage_score: float = 0.0
 
 
-@dataclass
+@dataclass(frozen=True)
 class MatchResult:
-    overall_score: float          # 0–100
-    must_have_coverage: float     # 0–100
-    nice_to_have_coverage: float  # 0–100
-    details: List[MatchDetail]
+    """
+    Aggregate match score + per-requirement explanations.
+    """
+    overall_score: float
+    must_have_coverage: float
+    nice_to_have_coverage: float
+    details: List[MatchDetail] = field(default_factory=list)
 
 
-@dataclass
+@dataclass(frozen=True)
+class ResumeProfile:
+    """
+    Optional structured resume representation.
+    Keep it minimal unless your pipeline truly needs more fields.
+    """
+    raw_text: str
+
+
+@dataclass(frozen=True)
 class OptimizedResumeOutput:
-    original_resume: str
+    """
+    Final output of the Resume Optimizer agent.
+    """
     optimized_resume: str
-    match_result_before: MatchResult
-    match_result_after: MatchResult
-    explanation: str
-
-
-@dataclass
-class CoverLetterOutput:
-    cover_letter: str
-    key_points_used: List[str] = field(default_factory=list)
-    tone: str = "professional"
-
-
-@dataclass
-class InterviewQuestion:
-    question: str
-    why_asked: str
-    talking_points: List[str] = field(default_factory=list)
-
-
-@dataclass
-class InterviewPrepOutput:
-    quick_pitch: str
-    questions: List[InterviewQuestion] = field(default_factory=list)
-    gaps_to_prepare: List[str] = field(default_factory=list)
-
-
-@dataclass
-class JobApplicationOutput:
-    job_profile: JobProfile
-    optimized_resume_output: OptimizedResumeOutput
-    cover_letter_output: CoverLetterOutput
-    interview_prep_output: InterviewPrepOutput
+    explanation: str = ""

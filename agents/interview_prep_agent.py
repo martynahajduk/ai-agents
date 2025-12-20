@@ -1,105 +1,67 @@
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 from agents.base import BaseAgent
-from prompts import get_prompt  # ✅ prompt registry / versioning
+from llm_client import BaseLLMClient
+from memory import SharedMemory
+from models import JobProfile
+from prompts import get_prompt
 
 
 class InterviewPrepAgent(BaseAgent):
     """
-    Interview Prep Agent.
-    Same idea: system prompt in prompts.py, user prompt dynamic here.
+    Agent 4 of 4: Interview Preparation
+
+    Generates realistic interview questions and tailored talking points.
     """
 
-    def __init__(self, llm, memory, trace_id: Optional[str] = None):
-        prompt = get_prompt("v1.1-interview-prep")
-
+    def __init__(
+        self,
+        llm: BaseLLMClient,
+        memory: SharedMemory,
+        trace_id: str | None = None,
+    ):
+        prompt = get_prompt("interview_prep_agent")
         super().__init__(
-            name="interview_prep_agent",
+            name="interview_prep",
             system_prompt=prompt.system,
             llm=llm,
             memory=memory,
             trace_id=trace_id,
         )
 
-    async def run(
-        self,
-        job_profile: Any = None,
-        resume_text: Optional[str] = None,
-        optimized_resume_text: Optional[str] = None,
-        **kwargs: Any,
-    ) -> Dict[str, Any]:
-        resume = resume_text or optimized_resume_text or kwargs.get("resume") or kwargs.get("cv_text")
-        if not resume:
-            raise ValueError("InterviewPrepAgent needs resume_text (or optimized_resume_text).")
+    async def run(self, job_profile: JobProfile, resume_text: str) -> Dict[str, Any]:
+        must_have = [getattr(r, "name", str(r)) for r in (job_profile.must_have_requirements or [])]
+        nice_to_have = [getattr(r, "name", str(r)) for r in (job_profile.nice_to_have_requirements or [])]
 
-        profile = job_profile or kwargs.get("job") or kwargs.get("profile")
+        facts = self.memory.get("facts_allowlist", {}) or {}
 
-        self.tracer.add_step(
-            thought="Generate questions + talking points based on job requirements and resume facts.",
-            action="prepare_context",
-            observation=f"Have job_profile={bool(profile)}, resume_chars={len(resume)}",
-        )
+        user_prompt = f"""You are preparing a candidate for an interview.
 
-        user_prompt = f"""
-Create interview prep.
+Job title: {job_profile.title}
+Company: {job_profile.company}
 
-JOB PROFILE:
-{profile}
+Must-have requirements:
+{chr(10).join(f"- {req}" for req in must_have)}
 
-RESUME TEXT:
-{resume}
+Nice-to-have requirements:
+{chr(10).join(f"- {req}" for req in nice_to_have)}
 
-Return ONLY valid JSON (no markdown, no extra text):
+Allowed factual claims:
+{facts}
+
+Optimized Resume:
+{resume_text}
+
+Return STRICT JSON with two keys only:
 {{
   "questions": ["..."],
   "talking_points": ["..."]
 }}
+"""
 
-Rules for JSON strings:
-- Each item must be a single line (no newline characters inside strings).
-- Keep each item under ~160 characters.
-""".strip()
+        interview = await self._chat_json(user_prompt, temperature=0.3, label="interview_prep", json_retries=2)
 
-        questions: List[str] = []
-        talking_points: List[str] = []
-
-        try:
-            data = await self.llm.chat_json(self.system_prompt, user_prompt, temperature=0.3)
-            questions = list(data.get("questions") or [])
-            talking_points = list(data.get("talking_points") or [])
-        except Exception:
-            raw = await self.llm.chat(self.system_prompt, user_prompt, temperature=0.3)
-            self.tracer.add_step(
-                thought="JSON parsing failed, falling back to plain text parsing (better than crashing).",
-                action="fallback_parse",
-                observation=f"Raw length: {len(raw)}",
-            )
-
-            lines = [ln.strip("-• \t") for ln in raw.splitlines() if ln.strip()]
-            mid = len(lines) // 2
-            questions = lines[:mid][:12]
-            talking_points = lines[mid:][:12]
-
-        result_obj = {
-            "questions": questions[:12],
-            "talking_points": talking_points[:12],
-        }
-
-        self.tracer.add_step(
-            thought="Interview prep generated.",
-            action="finalize",
-            observation=f"questions={len(result_obj['questions'])}, talking_points={len(result_obj['talking_points'])}",
-        )
-
-        try:
-            self.memory.set_interview_prep(result_obj)
-        except Exception:
-            pass
-
-        return {
-            "result": result_obj,
-            "interview_prep": result_obj,
-            "trace": self.tracer.as_dict(),
-        }
+        # IMPORTANT: orchestrator expects {"result": ...}
+        return {"result": interview, "trace": self.tracer.as_dict()}

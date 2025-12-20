@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime
 from typing import Dict
 
 
@@ -13,7 +12,7 @@ class PromptSpec:
 
 
 # Simple prompt versioning (nice for grading + iteration).
-# This idea matches the course "prompt version control" example. :contentReference[oaicite:3]{index=3}
+# Best practice: store prompts in a dedicated file/module with metadata (created/versioning).
 PROMPTS: Dict[str, PromptSpec] = {
     "v1.1-job-analysis": PromptSpec(
         name="v1.1-job-analysis",
@@ -25,16 +24,30 @@ PROMPTS: Dict[str, PromptSpec] = {
             "Keep items short and specific.\n"
         ),
     ),
-    "v1.2-resume-optimizer": PromptSpec(
+    "resume_optimizer_agent": PromptSpec(
         name="v1.2-resume-optimizer",
         created="2025-12-17",
         system=(
             "You are a Resume Optimizer Agent.\n"
             "You rewrite a resume to match a job, but you must stay truthful.\n"
             "Do NOT invent degrees/jobs/tools.\n"
-            "Return STRICT JSON only.\n"
+            "Return the optimized resume as plain text.\n"
+            "Do not output JSON unless explicitly asked.\n"
         ),
     ),
+
+    "v1.3-resume-optimizer": PromptSpec(
+        name="v1.3-resume-optimizer",
+        created="2025-12-20",
+        system=(
+            "You are a Resume Optimizer Agent.\n"
+            "Rewrite a resume to match a job posting while staying strictly truthful.\n"
+            "Never invent degrees, employers, job titles, certifications, dates, or tools.\n"
+            "Output must be ATS-friendly and formatted as a real resume in plain text.\n"
+            "Do not output JSON unless explicitly asked.\n"
+        ),
+    ),
+
     "v1.1-match-critic": PromptSpec(
         name="v1.1-match-critic",
         created="2025-12-17",
@@ -45,7 +58,7 @@ PROMPTS: Dict[str, PromptSpec] = {
             "Return STRICT JSON only.\n"
         ),
     ),
-    "v1.1-cover-letter": PromptSpec(
+    "cover_letter_agent": PromptSpec(
         name="v1.1-cover-letter",
         created="2025-12-17",
         system=(
@@ -55,7 +68,7 @@ PROMPTS: Dict[str, PromptSpec] = {
             "Stay truthful.\n"
         ),
     ),
-    "v1.1-interview-prep": PromptSpec(
+    "interview_prep_agent": PromptSpec(
         name="v1.1-interview-prep",
         created="2025-12-17",
         system=(
