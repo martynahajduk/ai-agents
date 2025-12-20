@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Optimizer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon {
+            font-size: 1.5em;
+        }
+
+        .upload-area {
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f8f9ff;
+        }
+
+        .upload-area:hover {
+            border-color: #764ba2;
+            background: #f0f2ff;
+        }
+
+        .upload-area.dragging {
+            border-color: #764ba2;
+            background: #e8ecff;
+        }
+
+        .upload-area input[type="file"] {
+            display: none;
+        }
+
+        .upload-text {
+            color: #667eea;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .upload-hint {
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        .file-list {
+            margin-top: 20px;
+        }
+
+        .file-item {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .file-name {
+            color: #333;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .file-size {
+            color: #999;
+            font-size: 0.85em;
+            margin-right: 10px;
+        }
+
+        .remove-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8em;
+            transition: background 0.2s;
+        }
+
+        .remove-btn:hover {
+            background: #ff5252;
+        }
+
+        .action-section {
+            margin-top: 30px;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #e0e0e0;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 6px;
+            display: none;
+        }
+
+        .status.show {
+            display: block;
+        }
+
+        .status.loading {
+            background: #e3f2fd;
+            color: #1976d2;
+            border-left: 4px solid #1976d2;
+        }
+
+        .status.success {
+            background: #e8f5e9;
+            color: #388e3c;
+            border-left: 4px solid #388e3c;
+        }
+
+        .status.error {
+            background: #ffebee;
+            color: #d32f2f;
+            border-left: 4px solid #d32f2f;
+        }
+
+        .results-container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .results-container.show {
+            display: block;
+        }
+
+        .result-item {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: #f9f9f9;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .result-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .result-score {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .score-badge {
+            background: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .score-before {
+            color: #ff9800;
+        }
+
+        .score-after {
+            color: #4caf50;
+        }
+
+        .score-improvement {
+            color: #2196f3;
+        }
+
+        .result-content {
+            margin-top: 15px;
+        }
+
+        .content-section {
+            margin-bottom: 15px;
+        }
+
+        .content-label {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        .content-text {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            color: #666;
+            line-height: 1.6;
+            max-height: 300px;
+            overflow-y: auto;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .button-group {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🚀 Job Application Optimizer</h1>
+        <p class="subtitle">Upload your CV and job postings for intelligent optimization</p>
+    </header>
+
+    <div class="content">
+        <!-- CV Upload -->
+        <div class="card">
+            <h2><span class="icon">📄</span> Your CV</h2>
+            <div class="upload-area" id="cvUploadArea">
+                <input type="file" id="cvInput" accept=".txt,.pdf,.docx">
+                <div class="upload-text">Click or drag your CV here</div>
+                <div class="upload-hint">Supported: .txt, .pdf, .docx (max 10MB)</div>
+            </div>
+            <div class="file-list" id="cvFileList"></div>
+        </div>
+
+        <!-- Job Postings Upload -->
+        <div class="card">
+            <h2><span class="icon">💼</span> Job Postings</h2>
+            <div class="upload-area" id="jobsUploadArea">
+                <input type="file" id="jobsInput" accept=".txt" multiple>
+                <div class="upload-text">Click or drag job postings here</div>
+                <div class="upload-hint">Supported: .txt (upload 1 to 5 at a time)</div>
+            </div>
+            <div class="file-list" id="jobsFileList"></div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="card">
+        <div class="action-section">
+            <div class="button-group">
+                <button class="btn-primary" id="processBtn" disabled>
+                    Process Applications
+                </button>
+                <button class="btn-secondary" id="clearBtn">
+                    Clear All
+                </button>
+            </div>
+            <div class="status" id="status"></div>
+        </div>
+    </div>
+
+    <!-- Results -->
+    <div class="results-container" id="resultsContainer">
+        <h2>📊 Results</h2>
+        <div id="resultsList"></div>
+    </div>
+</div>
+
+<script>
+    const API_BASE = "http://localhost:8000";
+
+    let cvFile = null;
+    let jobFiles = [];
+
+    // Setup upload areas
+    function setupUploadArea(areaId, inputId, type) {
+        const area = document.getElementById(areaId);
+        const input = document.getElementById(inputId);
+
+        area.addEventListener("click", () => input.click());
+
+        area.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            area.classList.add("dragging");
+        });
+
+        area.addEventListener("dragleave", () => {
+            area.classList.remove("dragging");
+        });
+
+        area.addEventListener("drop", (e) => {
+            e.preventDefault();
+            area.classList.remove("dragging");
+
+            const files = Array.from(e.dataTransfer.files);
+            handleFiles(files, type);
+        });
+
+        input.addEventListener("change", (e) => {
+            const files = Array.from(e.target.files);
+            handleFiles(files, type);
+        });
+    }
+
+    async function handleFiles(files, type) {
+        for (const file of files) {
+            try {
+                const formData = new FormData();
+                formData.append("file", file);
+
+                const endpoint = type === "cv" ? "/upload/cv" : "/upload/job";
+                const response = await fetch(`${API_BASE}${endpoint}`, {
+                    method: "POST",
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (type === "cv") {
+                    cvFile = data;
+                    updateCVDisplay();
+                } else {
+                    jobFiles.push(data);
+                    updateJobsDisplay();
+                }
+
+                updateProcessButton();
+            } catch (error) {
+                showStatus(`Error uploading ${file.name}: ${error.message}`, "error");
+            }
+        }
+    }
+
+    function updateCVDisplay() {
+        const list = document.getElementById("cvFileList");
+        list.innerHTML = "";
+
+        if (cvFile) {
+            list.innerHTML = `
+                    <div class="file-item">
+                        <span class="file-name">${cvFile.filename}</span>
+                        <span class="file-size">${formatSize(cvFile.size)}</span>
+                        <button class="remove-btn" onclick="removeCv()">Remove</button>
+                    </div>
+                `;
+        }
+    }
+
+    function updateJobsDisplay() {
+        const list = document.getElementById("jobsFileList");
+        list.innerHTML = jobFiles.map((file, idx) => `
+                <div class="file-item">
+                    <span class="file-name">${file.filename}</span>
+                    <span class="file-size">${formatSize(file.size)}</span>
+                    <button class="remove-btn" onclick="removeJob(${idx})">Remove</button>
+                </div>
+            `).join("");
+    }
+
+    function updateProcessButton() {
+        const btn = document.getElementById("processBtn");
+        btn.disabled = !cvFile || jobFiles.length === 0;
+    }
+
+    function removeCv() {
+        cvFile = null;
+        updateCVDisplay();
+        updateProcessButton();
+    }
+
+    function removeJob(idx) {
+        jobFiles.splice(idx, 1);
+        updateJobsDisplay();
+        updateProcessButton();
+    }
+
+    function formatSize(bytes) {
+        if (bytes === 0) return "0 Bytes";
+        const k = 1024;
+        const sizes = ["Bytes", "KB", "MB"];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return Math.round(bytes / Math.pow(k, i) * 100) / 100 + " " + sizes[i];
+    }
+
+    function showStatus(message, type) {
+        const status = document.getElementById("status");
+        status.textContent = message;
+        status.className = `status show ${type}`;
+    }
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+        cvFile = null;
+        jobFiles = [];
+        updateCVDisplay();
+        updateJobsDisplay();
+        updateProcessButton();
+        document.getElementById("resultsContainer").classList.remove("show");
+    });
+
+    document.getElementById("processBtn").addEventListener("click", async () => {
+        if (!cvFile || jobFiles.length === 0) return;
+
+        showStatus("⏳ Processing your applications...", "loading");
+        document.getElementById("processBtn").disabled = true;
+
+        try {
+            const response = await fetch(`${API_BASE}/process/${cvFile.file_id}`, {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    job_file_ids: jobFiles.map(f => f.file_id)
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.successful === data.total_jobs) {
+                showStatus("✅ Successfully optimized your application!", "success");
+                displayResults(data);
+            } else {
+                showStatus(`⚠️ Processed ${data.successful}/${data.total_jobs} successfully`, "warning");
+                displayResults(data.results);
+            }
+        } catch (error) {
+            showStatus(`❌ Error: ${error.message}`, "error");
+        } finally {
+            document.getElementById("processBtn").disabled = false;
+        }
+    });
+
+    function displayResults(results) {
+        const container = document.getElementById("resultsContainer");
+        const list = document.getElementById("resultsList");
+
+        list.innerHTML = results.map((result, idx) => {
+            if (!result.success) {
+                return `
+                        <div class="result-item" style="border-color: #ff9800;">
+                            <div class="result-header">
+                                <div>
+                                    <div class="result-title">Job ${idx + 1}</div>
+                                    <div style="color: #ff9800; font-size: 0.9em;">⚠️ ${result.error}</div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+            }
+
+            const data = result.data;
+            const job = data.job_profile;
+            const before = data.match_before;
+            const after = data.match_after;
+            const improvement = (after.overall_score - before.overall_score).toFixed(1);
+
+            return `
+                    <div class="result-item">
+                        <div class="result-header">
+                            <div>
+                                <div class="result-title">${job.title} @ ${job.company || 'N/A'}</div>
+                                <div style="color: #999; font-size: 0.9em; margin-top: 4px;">${job.seniority || 'N/A'}</div>
+                            </div>
+                            <div class="result-score">
+                                <div class="score-badge score-before">📊 Before: <strong>${before.overall_score.toFixed(1)}</strong></div>
+                                <div class="score-badge score-after">✨ After: <strong>${after.overall_score.toFixed(1)}</strong></div>
+                                <div class="score-badge score-improvement">📈 +${improvement}</div>
+                            </div>
+                        </div>
+                        <div class="result-content">
+                            <div class="content-section">
+                                <div class="content-label">Optimized Resume:</div>
+                                <div class="content-text">${escapeHtml(data.optimized_resume_output.optimized_resume)}</div>
+                            </div>
+                            <div class="content-section">
+                                <div class="content-label">Cover Letter:</div>
+                                <div class="content-text">${escapeHtml(data.cover_letter)}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+        }).join("");
+
+        container.classList.add("show");
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    // Initialize
+    setupUploadArea("cvUploadArea", "cvInput", "cv");
+    setupUploadArea("jobsUploadArea", "jobsInput", "job");
+</script>
+</body>
+</html>
