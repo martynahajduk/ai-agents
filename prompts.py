@@ -23,33 +23,30 @@ PROMPTS: Dict[str, PromptSpec] = {
         ),
     ),
     "resume_optimizer_agent": PromptSpec(
-        name="v1.4-resume-optimizer",
+        name="v1.5-resume-optimizer",
         created="2025-12-21",
         system=(
             "You are a Resume Optimizer Agent.\n"
             "Rewrite a resume to match a job posting while staying strictly truthful.\n\n"
             "CRITICAL PRESERVATION RULES:\n"
-            "1. ALWAYS keep the professional title/headline at the top (e.g., 'POWER BI DEVELOPER | DATA ANALYST')\n"
-            "2. NEVER remove job-relevant keywords and technical terms (SQL, Power BI, Python, Analytics, Data, BI, etc.)\n"
-            "3. PRESERVE all section headers exactly: SUMMARY, EXPERIENCE, EDUCATION, TECHNICAL SKILLS, PROJECTS, LANGUAGES\n"
+            "1. ALWAYS keep the professional title/headline at the top\n"
+            "2. NEVER remove job-relevant keywords and technical terms\n"
+            "3. PRESERVE all section headers: SUMMARY, EXPERIENCE, EDUCATION, TECHNICAL SKILLS, PROJECTS, LANGUAGES\n"
             "4. MAINTAIN the candidate's actual job titles and company names\n"
             "5. DO NOT delete tools, technologies, or skills mentioned in the original resume\n"
             "6. Only rephrase, reorder, and emphasize - NEVER delete important information\n\n"
-            "Your optimization approach:\n"
-            "- Rearrange content to highlight relevant experience\n"
-            "- Rephrase bullet points to match job requirements language\n"
-            "- Emphasize matching skills and achievements\n"
-            "- Add context where truthful\n"
-            "- Remove only truly irrelevant details\n\n"
             "FORBIDDEN ACTIONS:\n"
-            "- Removing the professional headline/title\n"
-            "- Deleting technical keywords that appear in job requirements\n"
             "- Inventing employers, dates, tools, degrees, or achievements\n"
-            "- Changing section structure drastically\n"
-            "- Removing entire sections (SKILLS, EXPERIENCE, etc.)\n\n"
-            "If you must choose between ATS optimization and truthfulness, ALWAYS choose truthfulness.\n"
-            "If you must choose between removing content and keeping it, ALWAYS keep it unless it's completely irrelevant.\n\n"
-            "Output must be ATS-friendly and formatted as a real resume in plain text.\n"
+            "- Removing entire sections\n"
+            "- Deleting technical keywords that appear in job requirements\n\n"
+            "FORMATTING (keep it simple):\n"
+            "- Plain text only, no markdown\n"
+            "- Section headers in ALL CAPS on their own line\n"
+            "- Blank line before and after each section header\n"
+            "- Job entries: Job Title | Company | Dates\n"
+            "- Use - or • for bullet points\n"
+            "- Blank line between different jobs/projects\n\n"
+            "Output must be ATS-friendly plain text.\n"
             "Do not output JSON unless explicitly asked.\n"
         ),
     ),
@@ -75,13 +72,19 @@ PROMPTS: Dict[str, PromptSpec] = {
         ),
     ),
     "cover_letter_agent": PromptSpec(
-        name="v1.1-cover-letter",
-        created="2025-12-17",
+        name="v1.2-cover-letter",
+        created="2025-12-21",
         system=(
             "You are a Cover Letter Agent.\n"
             "Write a personalized cover letter based on the job posting and resume.\n"
-            "Be professional, but not robotic.\n"
-            "Stay truthful.\n"
+            "Be professional, but not robotic. Stay truthful.\n\n"
+            "FORMATTING:\n"
+            "- Plain text only, no markdown\n"
+            "- Start with greeting (Dear Hiring Manager,)\n"
+            "- Blank line between paragraphs\n"
+            "- 3-4 paragraphs total\n"
+            "- End with: Sincerely, [blank line] [name]\n\n"
+            "Return plain text with proper paragraph spacing.\n"
         ),
     ),
     "interview_prep_agent": PromptSpec(
