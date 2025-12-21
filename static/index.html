@@ -527,34 +527,42 @@
         document.getElementById("resultsContainer").classList.remove("show");
     });
 
-    document.getElementById("processBtn").addEventListener("click", async () => {
-        if (!cvFile || jobFiles.length === 0) return;
+    document.getElementById('processBtn').addEventListener('click', async () => {
+        if (!cvFile) {
+            showStatus('Please upload a CV first', 'error');
+            return;
+        }
+        if (jobFiles.length === 0) {
+            showStatus('Please upload at least one job posting', 'error');
+            return;
+        }
 
-        showStatus("⏳ Processing your applications...", "loading");
-        document.getElementById("processBtn").disabled = true;
+        showStatus('Processing applications...', 'loading');
 
         try {
+            // Send request with job postings content in the body
             const response = await fetch(`${API_BASE}/process/${cvFile.file_id}`, {
-                method: "POST",
-                headers: {"Content-Type": "application/json"},
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
                 body: JSON.stringify({
                     job_file_ids: jobFiles.map(f => f.file_id)
                 })
             });
 
+            if (!response.ok) {
+                const error = await response.json();
+                throw new Error(error.detail || 'Processing failed');
+            }
+
             const data = await response.json();
 
-            if (data.successful === data.total_jobs) {
-                showStatus("✅ Successfully optimized your application!", "success");
-                displayResults(data);
-            } else {
-                showStatus(`⚠️ Processed ${data.successful}/${data.total_jobs} successfully`, "warning");
-                displayResults(data.results);
-            }
+            // Now data.results should be an array
+            displayResults(data.results);
+            showStatus(`Successfully processed ${data.successful}/${data.total} applications`, 'success');
         } catch (error) {
-            showStatus(`❌ Error: ${error.message}`, "error");
-        } finally {
-            document.getElementById("processBtn").disabled = false;
+            showStatus(`Error: ${error.message}`, 'error');
         }
     });
 
