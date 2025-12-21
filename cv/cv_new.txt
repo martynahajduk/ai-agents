@@ -1,0 +1,65 @@
+ANNA KOWALSKA
+Junior Data Analyst | Aspiring Analytics Engineer
+
+SUMMARY
+Motivated Computer Science graduate with 1.5 years of hands-on experience in data analysis and reporting. Skilled in SQL, Excel, and basic Python. Passionate about transforming data into insights through visualization and analytics. Quick learner eager to grow into analytics engineering and data pipeline development.
+
+EDUCATION
+Warsaw University of Technology
+Bachelor of Science in Computer Science
+Warsaw, Poland
+Sep 2019 - Jun 2023
+Relevant coursework: Databases, Statistics, Algorithms, Web Development
+
+PROFESSIONAL EXPERIENCE
+
+Data Analyst Intern
+TechStart Solutions, Warsaw, Poland
+Helped create monthly sales reports in Excel and PowerPoint for management team. Wrote simple SQL queries to extract data from MySQL database. Assisted senior analysts with data cleanup tasks and basic visualizations. Learned about business metrics and KPIs.
+Jul 2022 - Dec 2022
+
+Junior Data Analyst
+Digital Marketing Agency "Creative Minds", Warsaw, Poland
+Create weekly and monthly performance reports for client campaigns using Google Analytics and Excel. Write SQL queries to pull data from PostgreSQL database (mostly SELECT statements with JOINs and basic aggregations). Build simple dashboards in Google Data Studio showing campaign metrics like impressions, clicks, conversions. Support marketing team with ad-hoc data requests and analysis. Occasionally use Python with pandas library to clean CSV files.
+Jan 2023 - Present
+
+TECHNICAL SKILLS
+Programming Languages: Python (basic), SQL (intermediate), R (basic)
+Tools & Technologies: Excel (advanced), Google Sheets, PostgreSQL, MySQL, Google Data Studio, Tableau (learning), Git (basic)
+Data Analysis: Pandas (basic), Data cleaning, Descriptive statistics, Data visualization
+Other: Microsoft Office Suite, Google Analytics, Basic HTML/CSS
+
+PROJECTS
+
+University Thesis Project - Student Performance Analysis
+Python, pandas, matplotlib, Jupyter Notebook
+Analyzed student grade data from university database using Python and pandas. Created visualizations showing correlations between study time, attendance, and grades. Wrote SQL queries to extract and join data from multiple tables. Presented findings in thesis defense.
+Feb 2023 - May 2023
+
+Personal Project - Budget Tracking Dashboard
+Google Sheets, Apps Script
+Built personal expense tracking system in Google Sheets with automatic categorization using formulas. Created simple charts to visualize monthly spending patterns. Used Apps Script to automate data entry from Gmail receipts.
+Jun 2023 - Aug 2023
+
+ONLINE COURSES & CERTIFICATIONS
+- SQL for Data Analysis (Udemy) - Completed 2022
+- Introduction to Python Programming (Coursera) - Completed 2023
+- Google Data Analytics Professional Certificate (Coursera) - In Progress
+
+LANGUAGES
+Polish – Native
+English – Fluent (B2)
+German – Basic (A2)
+
+SOFT SKILLS
+Attention to Detail
+Fast Learner
+Team Collaboration
+Time Management
+Problem Solving
+Communication Skills
+Adaptability
+Curiosity and Self-Motivation
+
+INTERESTS
+Data visualization blogs, learning new analytics tools, attending local tech meetups, playing with Kaggle datasets in free time

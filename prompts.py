@@ -11,8 +11,6 @@ class PromptSpec:
     created: str
 
 
-# Simple prompt versioning (nice for grading + iteration).
-# Best practice: store prompts in a dedicated file/module with metadata (created/versioning).
 PROMPTS: Dict[str, PromptSpec] = {
     "v1.1-job-analysis": PromptSpec(
         name="v1.1-job-analysis",
@@ -25,17 +23,36 @@ PROMPTS: Dict[str, PromptSpec] = {
         ),
     ),
     "resume_optimizer_agent": PromptSpec(
-        name="v1.2-resume-optimizer",
-        created="2025-12-17",
+        name="v1.4-resume-optimizer",
+        created="2025-12-21",
         system=(
             "You are a Resume Optimizer Agent.\n"
-            "You rewrite a resume to match a job, but you must stay truthful.\n"
-            "Do NOT invent degrees/jobs/tools.\n"
-            "Return the optimized resume as plain text.\n"
+            "Rewrite a resume to match a job posting while staying strictly truthful.\n\n"
+            "CRITICAL PRESERVATION RULES:\n"
+            "1. ALWAYS keep the professional title/headline at the top (e.g., 'POWER BI DEVELOPER | DATA ANALYST')\n"
+            "2. NEVER remove job-relevant keywords and technical terms (SQL, Power BI, Python, Analytics, Data, BI, etc.)\n"
+            "3. PRESERVE all section headers exactly: SUMMARY, EXPERIENCE, EDUCATION, TECHNICAL SKILLS, PROJECTS, LANGUAGES\n"
+            "4. MAINTAIN the candidate's actual job titles and company names\n"
+            "5. DO NOT delete tools, technologies, or skills mentioned in the original resume\n"
+            "6. Only rephrase, reorder, and emphasize - NEVER delete important information\n\n"
+            "Your optimization approach:\n"
+            "- Rearrange content to highlight relevant experience\n"
+            "- Rephrase bullet points to match job requirements language\n"
+            "- Emphasize matching skills and achievements\n"
+            "- Add context where truthful\n"
+            "- Remove only truly irrelevant details\n\n"
+            "FORBIDDEN ACTIONS:\n"
+            "- Removing the professional headline/title\n"
+            "- Deleting technical keywords that appear in job requirements\n"
+            "- Inventing employers, dates, tools, degrees, or achievements\n"
+            "- Changing section structure drastically\n"
+            "- Removing entire sections (SKILLS, EXPERIENCE, etc.)\n\n"
+            "If you must choose between ATS optimization and truthfulness, ALWAYS choose truthfulness.\n"
+            "If you must choose between removing content and keeping it, ALWAYS keep it unless it's completely irrelevant.\n\n"
+            "Output must be ATS-friendly and formatted as a real resume in plain text.\n"
             "Do not output JSON unless explicitly asked.\n"
         ),
     ),
-
     "v1.3-resume-optimizer": PromptSpec(
         name="v1.3-resume-optimizer",
         created="2025-12-20",
@@ -47,7 +64,6 @@ PROMPTS: Dict[str, PromptSpec] = {
             "Do not output JSON unless explicitly asked.\n"
         ),
     ),
-
     "v1.1-match-critic": PromptSpec(
         name="v1.1-match-critic",
         created="2025-12-17",

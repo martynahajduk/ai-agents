@@ -280,7 +280,7 @@ async def main():
             f"({r['improvement']:+.1f})"
         )
 
-    print(f"\n✅ Results saved to: {outputs_dir}")
+    print(f"\nResults saved to: {outputs_dir}")
     print(f"   - Batch summary: {batch_path.name}")
     print(f"   - Per-job details: {len(results)} JSON files")
 

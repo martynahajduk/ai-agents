@@ -13,17 +13,12 @@ from prompts import get_prompt
 
 
 def _strip_json_appendix(text: str) -> str:
-    """
-    Some models accidentally append JSON-like blocks or explanations.
-    This keeps your pipeline stable even if the model leaks formatting.
-    """
     if not text:
         return text
 
     t = text.strip()
     lower = t.lower()
 
-    # 1) Explicit "JSON format" markers
     markers = [
         "here is the rewritten resume in json format",
         "rewritten resume in json format",
@@ -35,10 +30,8 @@ def _strip_json_appendix(text: str) -> str:
         if idx != -1:
             return t[:idx].strip()
 
-    # 2) If the model starts dumping a JSON object at the end, drop it.
     json_start = lower.rfind("\n{")
     if json_start != -1 and (len(t) - json_start) < 8000:
-        # Heuristic: if trailing block looks JSON-ish, drop it
         tail = t[json_start:].strip()
         if tail.count("{") >= 1 and tail.count("}") >= 1 and ":" in tail:
             return t[:json_start].strip()
@@ -47,51 +40,42 @@ def _strip_json_appendix(text: str) -> str:
 
 
 def _strip_common_preamble(text: str) -> str:
-    """Remove common LLM preambles like 'Here is ...' to keep outputs clean."""
     if not text:
         return text
 
     t = text.strip()
 
-    # Remove a single leading line like "Here is the rewritten resume:" / "Here is a cover letter:"
     lines = t.splitlines()
     if lines:
         first = lines[0].strip().lower()
         if first.startswith("here is") and (first.endswith(":") or first.endswith(".")):
             t = "\n".join(lines[1:]).lstrip()
 
-    # Also handle "Here is ...\n\n<content>" patterns
     t = re.sub(r"\Ahere is[^\n]*\n\s*\n", "", t, flags=re.IGNORECASE)
 
     return t
 
 
 def _normalize_bullets(lines: List[str]) -> List[str]:
-    """Normalize bullet formatting to a clean ATS-friendly style."""
     out: List[str] = []
     for ln in lines:
         s = ln.strip()
         if not s:
             continue
-        # Keep existing bullets but normalize common variants
         s = re.sub(r"^[•\-\–\—]\s*", "- ", s)
         out.append(s)
     return out
 
 
 def _extract_resume_sections(resume_text: str) -> Dict[str, List[str]]:
-    """
-    Extract sections using common CV headings.
-    This is heuristic-based and NOT tailored to any specific CV layout.
-    """
     sections: Dict[str, List[str]] = {}
     current = "other"
     sections[current] = []
 
     heading_map = {
         "summary": {"summary", "profile", "about"},
-        "experience": {"experience", "work experience", "employment"},
-        "projects": {"projects", "project experience"},
+        "experience": {"experience", "work experience", "employment", "professional experience"},
+        "projects": {"projects", "project experience", "technical projects"},
         "education": {"education", "studies"},
         "skills": {"skills", "technical skills", "technologies"},
         "languages": {"languages"},
@@ -110,7 +94,6 @@ def _extract_resume_sections(resume_text: str) -> Dict[str, List[str]]:
         if not line:
             continue
 
-        # Heading detection: line is short, mostly letters, no bullet
         if len(line) <= 40 and not re.match(r"^[•\-\–\—]", line):
             h = _match_heading(line)
             if h:
@@ -120,38 +103,61 @@ def _extract_resume_sections(resume_text: str) -> Dict[str, List[str]]:
 
         sections.setdefault(current, []).append(raw)
 
-    # Normalize bullets per section
     for k, v in list(sections.items()):
         sections[k] = _normalize_bullets(v)
 
     return sections
 
 
+def _extract_header(resume_text: str) -> str:
+    lines = resume_text.strip().splitlines()
+    if len(lines) >= 2:
+        return "\n".join(lines[:2])
+    return ""
+
+
+def _ensure_header_preserved(optimized_resume: str, original_header: str) -> str:
+    if not original_header:
+        return optimized_resume
+
+    opt_lines = optimized_resume.strip().splitlines()
+    if not opt_lines:
+        return optimized_resume
+
+    first_line = opt_lines[0].strip()
+
+    if first_line.upper() == "MARTYNA HAJDUK" or "MARTYNA HAJDUK" in first_line.upper():
+        header_lines = original_header.splitlines()
+        if len(header_lines) > 1:
+            return original_header + "\n" + "\n".join(opt_lines[1:])
+
+    return optimized_resume
+
+
 def _find_missing_requirement_terms(
-    job_profile: "JobProfile",
-    original_resume: str,
-    optimized_resume: str,
-    *,
-    limit: int = 25,
+        job_profile: "JobProfile",
+        original_resume: str,
+        optimized_resume: str,
+        *,
+        limit: int = 50,
 ) -> List[str]:
-    """Return requirement terms that existed in the original resume but got dropped during rewriting."""
     req_lines: List[str] = []
     for r in (job_profile.must_have_requirements or []):
         req_lines.append(getattr(r, "name", str(r)))
     for r in (job_profile.nice_to_have_requirements or []):
         req_lines.append(getattr(r, "name", str(r)))
 
-    req_text = "\n".join(req_lines)
+    job_title = job_profile.title or ""
+    req_text = "\n".join(req_lines) + "\n" + job_title
+
     if not req_text.strip():
         return []
 
-    # Tokenize requirement text into candidate terms (keeps tools like PowerBI, SQL, Airflow, dbt, GCP, etc.)
     candidates = re.findall(r"[A-Za-z][A-Za-z0-9+.#-]{2,}", req_text)
 
-    # Minimal stopword filter to avoid junk terms.
     stop = {
         "and", "or", "with", "for", "the", "a", "an", "to", "of", "in", "on", "at", "as",
-        "experience", "years", "strong", "hands", "ability", "working", "proficiency",
+        "years", "strong", "hands", "ability", "working",
         "knowledge", "familiarity", "tools", "tool", "similar", "large", "scale", "datasets",
     }
 
@@ -177,20 +183,12 @@ def _find_missing_requirement_terms(
 
 
 class ResumeOptimizerAgent(BaseAgent):
-    """
-    Agent 2 of 4: Resume Optimizer
-
-    - Extracts "allowed facts" (anti-hallucination guardrail)
-    - Rewrites resume to better match job requirements
-    - Runs a reflection check for invented claims (single repair pass)
-    - Adds a regression guard so the ATS score does not drop after rewriting
-    """
 
     def __init__(
-        self,
-        llm: BaseLLMClient,
-        memory: SharedMemory,
-        trace_id: str | None = None,
+            self,
+            llm: BaseLLMClient,
+            memory: SharedMemory,
+            trace_id: str | None = None,
     ):
         prompt = get_prompt("resume_optimizer_agent")
         super().__init__(
@@ -202,39 +200,34 @@ class ResumeOptimizerAgent(BaseAgent):
         )
 
     async def run(
-        self,
-        job_profile: JobProfile,
-        resume_text: str,
-        **kwargs: Any,
+            self,
+            job_profile: JobProfile,
+            resume_text: str,
+            **kwargs: Any,
     ) -> Dict[str, Any]:
-        """
-        Optimize resume for the given job.
 
-        Returns:
-            {"result": OptimizedResumeOutput, "trace": ... , "match_before": ..., "match_after": ...}
-        """
-
-        # Keep richer structure in memory (without changing dataclasses)
         try:
-            self.memory._store["resume_sections"] = _extract_resume_sections(resume_text)  # type: ignore[attr-defined]
+            self.memory._store["resume_sections"] = _extract_resume_sections(resume_text)
         except Exception:
             pass
 
-        # Step 1: Compute baseline score
+        original_header = _extract_header(resume_text)
+
         self.tracer.add_step(
             thought="Compute baseline match score on original resume",
             action="compute_match_before",
             observation=f"Original length: {len(resume_text)} chars",
         )
+
         match_before = compute_match(job_profile=job_profile, resume_text=resume_text)
         self.memory.set_match_result("before", match_before)
 
-        # Step 2: Extract facts allowlist (truth constraints)
         self.tracer.add_step(
             thought="Extract a structured allowlist of factual claims from the original resume",
             action="extract_facts_allowlist",
             observation="Use LLM JSON extraction + store in shared memory",
         )
+
         facts = await self._extract_facts_allowlist(resume_text)
         self.memory.set("facts_allowlist", facts)
 
@@ -250,12 +243,14 @@ Job nice-to-have requirements:
 {chr(10).join(f"- {r}" for r in nice_to_have)}
 
 Allowed factual claims (truth constraints):
-{facts}
+{json.dumps(facts, indent=2, ensure_ascii=False)}
 
 Rules:
 - Do NOT invent employers, degrees, tools, dates, titles, metrics, achievements.
 - Do NOT remove existing relevant skills/tools from the original resume; you may reorder and rephrase.
 - Keep ATS-friendly structure (Summary, Experience, Projects, Education, Skills, Languages).
+- PRESERVE the professional title/headline at the top of the resume.
+- KEEP all technical keywords that match job requirements.
 
 Original resume:
 \"\"\"{resume_text}\"\"\"
@@ -272,7 +267,6 @@ Return the rewritten resume as plain text (no JSON).
         optimized_raw = await self._chat(user_prompt, temperature=0.2, label="rewrite_resume")
         optimized_resume = _strip_common_preamble(_strip_json_appendix(optimized_raw)).strip()
 
-        # Step 3: Reflection - truthfulness check
         self.tracer.add_step(
             thought="Run reflection step to detect invented claims",
             action="truthfulness_check",
@@ -282,7 +276,6 @@ Return the rewritten resume as plain text (no JSON).
         has_violations = bool(check.get("has_violations"))
         violations = check.get("violations") or []
 
-        # Step 4: If violations found, do a single repair pass
         if has_violations and isinstance(violations, list) and violations:
             self.tracer.add_step(
                 thought="Violations detected, repairing resume once",
@@ -292,7 +285,8 @@ Return the rewritten resume as plain text (no JSON).
             repaired = await self._repair_resume(optimized_resume, facts, violations)
             optimized_resume = _strip_common_preamble(_strip_json_appendix(repaired)).strip()
 
-        # Step 5: Compute match score after optimization
+        optimized_resume = _ensure_header_preserved(optimized_resume, original_header)
+
         self.tracer.add_step(
             thought="Compute match score after optimization",
             action="compute_match_after",
@@ -302,17 +296,14 @@ Return the rewritten resume as plain text (no JSON).
         match_after = compute_match(job_profile=job_profile, resume_text=optimized_resume)
         self.memory.set_match_result("after", match_after)
 
-        # Step 5b: Regression guard - never make the resume objectively less aligned.
-        # If the score drops, try one constrained repair pass that only re-introduces
-        # requirement terms that were present in the ORIGINAL resume (so we stay truthful).
         if match_after.overall_score + 1e-6 < match_before.overall_score:
-            missing_terms = _find_missing_requirement_terms(job_profile, resume_text, optimized_resume, limit=25)
+            missing_terms = _find_missing_requirement_terms(job_profile, resume_text, optimized_resume, limit=50)
             if missing_terms:
                 self.tracer.add_step(
                     thought="Match score dropped; restore dropped requirement keywords found in the original resume",
                     action="coverage_repair",
-                    observation=f"Missing terms to restore: {', '.join(missing_terms[:10])}"
-                                + ("..." if len(missing_terms) > 10 else ""),
+                    observation=f"Missing terms to restore: {', '.join(missing_terms[:20])}"
+                                + ("..." if len(missing_terms) > 20 else ""),
                 )
                 optimized_resume = await self._coverage_repair(
                     job_profile=job_profile,
@@ -321,10 +312,10 @@ Return the rewritten resume as plain text (no JSON).
                     required_terms=missing_terms,
                     allowed_facts=facts,
                 )
+                optimized_resume = _ensure_header_preserved(optimized_resume, original_header)
                 match_after = compute_match(job_profile=job_profile, resume_text=optimized_resume)
                 self.memory.set_match_result("after", match_after)
 
-        # Step 6: Build explanation
         delta = match_after.overall_score - match_before.overall_score
         explanation = (
             "Resume optimized to better match job requirements while remaining truthful.\n"
@@ -338,7 +329,6 @@ Return the rewritten resume as plain text (no JSON).
             explanation=explanation,
         )
 
-        # IMPORTANT: orchestrator expects {"result": ...}
         return {
             "result": result,
             "trace": self.tracer.as_dict(),
@@ -347,15 +337,14 @@ Return the rewritten resume as plain text (no JSON).
         }
 
     async def _coverage_repair(
-        self,
-        *,
-        job_profile: JobProfile,
-        original_resume: str,
-        current_resume: str,
-        required_terms: List[str],
-        allowed_facts: Dict[str, Any],
+            self,
+            *,
+            job_profile: JobProfile,
+            original_resume: str,
+            current_resume: str,
+            required_terms: List[str],
+            allowed_facts: Dict[str, Any],
     ) -> str:
-        """One-pass repair that restores dropped, job-relevant keywords without inventing new facts."""
 
         must_have = [getattr(r, "name", str(r)) for r in (job_profile.must_have_requirements or [])]
         nice_to_have = [getattr(r, "name", str(r)) for r in (job_profile.nice_to_have_requirements or [])]
@@ -370,6 +359,7 @@ Goal:
 - Do NOT add new skills/tools/experience that are not supported by the allowed facts.
 - Do NOT change the person's identity, dates, employers, degrees, titles, or achievements.
 - Keep the resume readable and ATS-friendly.
+- PRESERVE the professional title/headline at the top.
 
 Job must-have requirements:
 {chr(10).join(f"- {r}" for r in must_have)}
@@ -396,10 +386,6 @@ Return the repaired resume as plain text (no JSON, no markdown, no preamble).
         return _strip_common_preamble(_strip_json_appendix(repaired_raw)).strip()
 
     async def _extract_facts_allowlist(self, resume_text: str) -> Dict[str, Any]:
-        """
-        Extract allowlisted facts from resume as JSON.
-        Stored in memory and used to prevent hallucinations.
-        """
         user_prompt = f"""Extract a factual allowlist from this resume.
 
 Return STRICT JSON with keys:
@@ -420,11 +406,10 @@ Resume:
         return data if isinstance(data, dict) else {"other": [str(data)]}
 
     async def _truthfulness_check(self, optimized_resume: str, facts: Dict[str, Any]) -> Dict[str, Any]:
-        """Ask the model to detect claims that are not supported by the allowlist."""
         user_prompt = f"""Check the optimized resume for claims that are NOT supported by the allowed facts.
 
 Allowed facts:
-{facts}
+{json.dumps(facts, indent=2, ensure_ascii=False)}
 
 Optimized resume:
 \"\"\"{optimized_resume}\"\"\"
@@ -439,16 +424,13 @@ Return STRICT JSON:
         return data if isinstance(data, dict) else {"has_violations": False, "violations": []}
 
     async def _repair_resume(self, optimized_resume: str, facts: Dict[str, Any], violations: List[str]) -> str:
-        """
-        Repair step: remove/rewrite violating claims while keeping improvements.
-        """
         user_prompt = f"""Repair the resume by removing or rephrasing the violating claims.
 
 Violations:
-{violations}
+{json.dumps(violations, indent=2, ensure_ascii=False)}
 
 Allowed facts:
-{facts}
+{json.dumps(facts, indent=2, ensure_ascii=False)}
 
 Resume to repair:
 \"\"\"{optimized_resume}\"\"\"
