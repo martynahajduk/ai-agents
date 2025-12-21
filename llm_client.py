@@ -1,4 +1,3 @@
-# llm_client.py
 from __future__ import annotations
 
 import json
@@ -115,7 +114,7 @@ class OllamaLLMClient(BaseLLMClient):
     Async Ollama client using the official ollama Python package.
 
     Env support:
-      - OLLAMA_HOST (your .env uses this)
+      - OLLAMA_HOST
       - OLLAMA_MODEL
     """
 
@@ -145,7 +144,6 @@ def create_llm(
 ) -> BaseLLMClient:
     """
     Factory function.
-    Your .env:
       LLM_PROVIDER=ollama
       OLLAMA_HOST=http://localhost:11434
       OLLAMA_MODEL=llama3
