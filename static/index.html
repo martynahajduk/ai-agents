@@ -464,9 +464,9 @@
         <div class="card">
             <h2><span class="icon">📄</span> Your CV</h2>
             <div class="upload-area" id="cvUploadArea">
-                <input type="file" id="cvInput" accept=".txt,.pdf,.docx">
+                <input type="file" id="cvInput" accept=".txt">
                 <div class="upload-text">Click or drag your CV here</div>
-                <div class="upload-hint">Supported: .txt, .pdf, .docx (max 10MB)</div>
+                <div class="upload-hint">Supported: .txt</div>
             </div>
             <div class="file-list" id="cvFileList"></div>
         </div>
@@ -476,7 +476,7 @@
             <div class="upload-area" id="jobsUploadArea">
                 <input type="file" id="jobsInput" accept=".txt" multiple>
                 <div class="upload-text">Click or drag job postings here</div>
-                <div class="upload-hint">Supported: .txt (upload 1 to 5 at a time)</div>
+                <div class="upload-hint">Supported: .txt</div>
             </div>
             <div class="file-list" id="jobsFileList"></div>
         </div>
@@ -497,7 +497,7 @@
     </div>
 
     <div class="results-container" id="resultsContainer">
-        <h2>📊 Results</h2>
+        <h2>Results</h2>
         <div id="resultsList"></div>
     </div>
 </div>
@@ -505,6 +505,7 @@
 <script>
     const API_BASE = "http://localhost:8000";
     let cvFile = null;
+    let cvText = null; // CHANGE 1: Store original CV text
     let jobFiles = [];
 
     function setupUploadArea(areaId, inputId, type) {
@@ -528,6 +529,12 @@
     async function handleFiles(files, type) {
         for (const file of files) {
             try {
+                // CHANGE 2: Read and store CV text
+                if (type === "cv") {
+                    const text = await file.text();
+                    cvText = text;
+                }
+
                 const formData = new FormData();
                 formData.append("file", file);
                 const endpoint = type === "cv" ? "/upload/cv" : "/upload/job";
@@ -575,6 +582,7 @@
 
     function removeCv() {
         cvFile = null;
+        cvText = null; // CHANGE 3: Clear stored text
         updateCVDisplay();
         updateProcessButton();
     }
@@ -612,42 +620,36 @@
         for (let line of lines) {
             const trimmed = line.trim();
 
-            // Empty lines
             if (!trimmed) {
                 html.push('');
                 lineNum++;
                 continue;
             }
 
-            // Name (first non-empty line)
             if (lineNum === 0) {
                 html.push(`<strong class="name">${trimmed}</strong>`);
                 lineNum++;
                 continue;
             }
 
-            // Role (second line with | or all caps)
             if (lineNum === 1) {
                 html.push(`<strong class="role">${trimmed}</strong>`);
                 lineNum++;
                 continue;
             }
 
-            // Section headers
             if (sections.includes(trimmed.toUpperCase())) {
                 html.push(`<strong>${trimmed}</strong>`);
                 lineNum++;
                 continue;
             }
 
-            // Job titles (contain | and year)
             if (trimmed.includes('|') && /\d{4}/.test(trimmed)) {
                 html.push(`<div class="job-title">${trimmed}</div>`);
                 lineNum++;
                 continue;
             }
 
-            // Regular text
             html.push(trimmed);
             lineNum++;
         }
@@ -688,6 +690,7 @@
 
     document.getElementById("clearBtn").addEventListener("click", () => {
         cvFile = null;
+        cvText = null; // CHANGE 4: Clear stored text
         jobFiles = [];
         updateCVDisplay();
         updateJobsDisplay();
@@ -744,9 +747,9 @@
             const after = data.match_after;
             const improvement = (after.overall_score - before.overall_score).toFixed(1);
 
+            const originalResume = cvText || ''; // CHANGE 5: Use stored CV text
             const resumeText = data.optimized_resume_output.optimized_resume;
             const coverText = data.cover_letter;
-            const safeName = (job.title || 'Job').replace(/[^a-z0-9]/gi, '_');
 
             return `
                 <div class="result-item">
@@ -756,26 +759,32 @@
                             <div style="color: #999; font-size: 0.9em; margin-top: 4px;">${job.seniority || 'N/A'}</div>
                         </div>
                         <div class="result-score">
-                            <div class="score-badge score-before">📊 Before: <strong>${before.overall_score.toFixed(1)}</strong></div>
-                            <div class="score-badge score-after">✨ After: <strong>${after.overall_score.toFixed(1)}</strong></div>
-                            <div class="score-badge score-improvement">📈 +${improvement}</div>
+                            <div class="score-badge score-before">Before: <strong>${before.overall_score.toFixed(1)}</strong></div>
+                            <div class="score-badge score-after">After: <strong>${after.overall_score.toFixed(1)}</strong></div>
+                            <div class="score-badge score-improvement">+${improvement}</div>
                         </div>
                     </div>
                     <div class="result-content">
                         <div class="content-section">
                             <div class="content-label">
-                                <span>📄 Optimized Resume</span>
+                                <span>Original Resume</span>
+                            </div>
+                            <div class="content-text">${originalResume || '<span style="color: #999;">No original resume available</span>'}</div>
+                        </div>
+                        <div class="content-section">
+                            <div class="content-label">
+                                <span>Optimized Resume</span>
                             </div>
                             <div class="content-text">${formatResume(resumeText)}</div>
                         </div>
                         <div class="content-section">
                             <div class="content-label">
-                                <span>✉️ Cover Letter</span>
+                                <span>Cover Letter</span>
                             </div>
                             <div class="content-text">${coverText}</div>
                         </div>
                         <div class="content-section">
-                            <div class="content-label">🎯 Interview Preparation</div>
+                            <div class="content-label">Interview Preparation</div>
                             <div class="content-text">${formatInterviewPrep(data.interview_prep)}</div>
                         </div>
                     </div>

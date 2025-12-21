@@ -18,7 +18,7 @@ class MatchCriticAgent(BaseAgent):
     """
 
     def __init__(self, llm, memory, trace_id: Optional[str] = None):
-        prompt = get_prompt("v1.1-match-critic")
+        prompt = get_prompt("v1.2-match-critic")
         super().__init__(
             name="match_critic",
             system_prompt=prompt.system,

@@ -61,7 +61,7 @@ def _clean_md(text: str) -> str:
 
 class JobAnalysisAgent(BaseAgent):
     def __init__(self, llm: BaseLLMClient, memory: SharedMemory, trace_id: Optional[str] = None):
-        prompt = get_prompt("v1.1-job-analysis")
+        prompt = get_prompt("v1.2-job-analysis")
 
         super().__init__(
             name="job_analysis",

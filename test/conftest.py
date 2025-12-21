@@ -56,7 +56,7 @@ class DummyLLM:
         self,
         system_prompt: str,
         user_prompt: str,
-        temperature: float = 0.2,
+        temperature: float = 0,
         max_retries: int = 2,
     ) -> Dict[str, Any]:
         self.chat_json_calls.append(

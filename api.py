@@ -55,13 +55,11 @@ class BatchProcessRequest(BaseModel):
 
 @app.get("/")
 async def root():
-    """Serve index.html from static folder"""
     return FileResponse("static/index.html", media_type="text/html")
 
 
 @app.post("/optimize")
 async def optimize(req: OptimizationRequest) -> Dict[str, Any]:
-    """Optimize job application from JSON request."""
     try:
         result = await orchestrator.optimize_application(
             job_posting=req.job_posting,
@@ -103,7 +101,6 @@ async def optimize_batch(req: BatchProcessRequest) -> Dict[str, Any]:
 
 @app.post("/upload/cv")
 async def upload_cv(file: UploadFile = File(...)) -> Dict[str, Any]:
-    """Upload CV file"""
     if not file.filename:
         raise HTTPException(status_code=400, detail="No filename")
     
@@ -134,7 +131,6 @@ async def upload_cv(file: UploadFile = File(...)) -> Dict[str, Any]:
 
 @app.post("/upload/job")
 async def upload_job(file: UploadFile = File(...)) -> Dict[str, Any]:
-    """Upload job posting file"""
     if not file.filename:
         raise HTTPException(status_code=400, detail="No filename")
     

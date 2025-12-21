@@ -14,7 +14,6 @@ from agents.interview_prep_agent import InterviewPrepAgent
 
 class JobApplicationOrchestrator:
     """
-    Orchestrates the 4-agent pipeline for job application optimization.
 
     Pipeline:
     1. Analyze job posting -> extract requirements
