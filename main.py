@@ -6,7 +6,6 @@ from dataclasses import is_dataclass, asdict
 from orchestrator import JobApplicationOrchestrator
 from dotenv import load_dotenv
 
-
 load_dotenv()
 
 """

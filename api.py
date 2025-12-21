@@ -49,8 +49,8 @@ class OptimizationRequest(BaseModel):
 
 
 class BatchProcessRequest(BaseModel):
-    job_postings: List[str]
-    resume: str
+    job_file_ids: List[str]
+
 
 
 @app.get("/")
@@ -160,61 +160,49 @@ async def upload_job(file: UploadFile = File(...)) -> Dict[str, Any]:
 @app.post("/process/{cv_file_id}")
 async def process_with_cv(
     cv_file_id: str,
-    job_file_ids: List[str]
-) -> Dict[str, Any]:
-    """Process multiple job files with uploaded CV"""
-    
+    req: BatchProcessRequest
+):
     # Load CV
-    cv_path = None
-    for p in UPLOAD_DIR.glob(f"cv_{cv_file_id}*"):
-        cv_path = p
-        break
-    
+    cv_path = next(UPLOAD_DIR.glob(f"cv_{cv_file_id}*"), None)
     if not cv_path:
         raise HTTPException(status_code=404, detail="CV file not found")
-    
+
     cv_text = cv_path.read_text(encoding="utf-8", errors="ignore")
-    
-    # Load and process jobs
+
     results = []
-    for job_file_id in job_file_ids:
-        job_path = None
-        for p in UPLOAD_DIR.glob(f"job_{job_file_id}*"):
-            job_path = p
-            break
-        
-        if not job_path:
+
+    for job_id in req.job_file_ids:
+        job_path = UPLOAD_DIR / f"job_{job_id}.txt"
+        if not job_path.exists():
             results.append({
-                "job_id": job_file_id,
                 "success": False,
-                "error": "Job file not found"
+                "error": f"Job file {job_id} not found"
             })
             continue
-        
+
+        job_text = job_path.read_text(encoding="utf-8", errors="ignore")
+
         try:
-            job_text = job_path.read_text(encoding="utf-8", errors="ignore")
             result = await orchestrator.optimize_application(
                 job_posting=job_text,
                 resume_text=cv_text
             )
             results.append({
-                "job_id": job_file_id,
                 "success": True,
                 "data": result
             })
         except Exception as e:
             results.append({
-                "job_id": job_file_id,
                 "success": False,
                 "error": str(e)
             })
-    
+
     return {
-        "cv_file_id": cv_file_id,
-        "total_jobs": len(job_file_ids),
-        "successful": sum(1 for r in results if r["success"]),
+        "total": len(req.job_file_ids),
+        "successful": sum(r["success"] for r in results),
         "results": results
     }
+
 
 
 @app.get("/health")
