@@ -294,8 +294,6 @@ The web app will be available running on the http://127.0.0.1:8000.
 
 You can add your CV and multiple job postings at the same time.
 
-**Example output:**
-add
 
 ---
 
