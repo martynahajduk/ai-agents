@@ -1,0 +1,47 @@
+Analytics Engineer — Lighthouse
+Location: Brussels Region, Belgium (Hybrid) | Full-time
+
+About the job
+At Lighthouse, we're on a mission to disrupt commercial strategy for the hospitality industry. Our commercial platform takes complexity out of data, empowering businesses with actionable insights, advanced pricing tools, and business intelligence to unlock revenue potential.
+
+What you will do
+As an Analytics Engineer within our Data & Analytics team, you will transform data into actionable insights that drive strategic objectives. You will work closely with internal data warehousing and cross-functional teams (Customer Success, Sales, Product, Finance) to uncover trends, streamline workflows, and improve service delivery.
+
+Responsibilities
+- Design, develop, and maintain scalable data pipelines using modern ETL tools (Airflow, dbt, Fivetran)
+- Build and optimize SQL queries for performance across large-scale datasets (100M+ rows)
+- Create interactive dashboards and reports in BI tools (Looker, Tableau, Power BI) for stakeholders
+- Collaborate with Data Engineers to design star/snowflake schemas and dimensional models
+- Implement data quality checks and monitoring frameworks
+- Work with Python for data transformation, automation, and advanced analytics
+- Document data workflows, pipelines, and business logic for knowledge sharing
+- Participate in code reviews and contribute to data engineering best practices
+
+Who you are
+Must-have
+- 3–5 years of experience in Analytics Engineering, Data Engineering, or Business Intelligence roles
+- Expert-level SQL proficiency with experience optimizing complex queries and working with large datasets
+- Hands-on experience building and maintaining ETL/ELT pipelines using tools like Airflow, dbt, or Fivetran
+- Strong experience with at least one BI/visualization tool (Looker, Tableau, Power BI, Metabase, Redash)
+- Experience with cloud data warehouses (Snowflake, BigQuery, Redshift, or similar)
+- Solid understanding of dimensional modeling, data warehousing concepts, and star/snowflake schemas
+- Proficiency in Python for data manipulation (pandas, numpy) and scripting
+- Experience with version control (Git) and CI/CD practices for data pipelines
+- Strong analytical thinking and problem-solving skills with attention to data quality
+
+Nice-to-have
+- Experience with data orchestration platforms (Dagster, Prefect, Kestra)
+- Familiarity with reverse ETL tools (Census, Hightouch)
+- Experience with streaming data platforms (Kafka, Kinesis)
+- Knowledge of data testing frameworks (Great Expectations, dbt tests)
+- Exposure to machine learning workflows and MLOps practices
+- Experience in SaaS, e-commerce, or hospitality tech industries
+- Contributions to open-source data tools or active tech community participation
+- Understanding of data governance, privacy regulations (GDPR), and security best practices
+
+What we offer
+- Competitive salary and equity package
+- Flexible hybrid work environment
+- Professional development budget
+- Modern tech stack and tools
+- Collaborative, data-driven culture

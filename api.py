@@ -11,9 +11,11 @@ from pathlib import Path
 import aiofiles
 from dotenv import load_dotenv
 
+from logger import get_logger, log_event
 from orchestrator import JobApplicationOrchestrator
 
 load_dotenv()
+log = get_logger("api")
 
 app = FastAPI(
     title="Job Application Optimizer (4 agents)",
@@ -65,10 +67,11 @@ async def optimize(req: OptimizationRequest) -> Dict[str, Any]:
             job_posting=req.job_posting,
             resume_text=req.resume,
         )
-        
-        # Convert dataclasses to JSON-serializable format
+        log_event(log, "optimize_success", event="optimize_success", endpoint="/optimize")
+
         return json.loads(json.dumps(result, indent=2, default=str))
     except Exception as e:
+        log_event(log, "optimize_failed", event="optimize_failed", endpoint="/optimize")
         raise HTTPException(status_code=500, detail=str(e))
 
 
@@ -91,6 +94,15 @@ async def optimize_batch(req: BatchProcessRequest) -> Dict[str, Any]:
                 "success": False,
                 "error": str(e)
             })
+
+    log_event(
+        log,
+        "optimize_batch_done",
+        event="optimize_batch_done",
+        endpoint="/optimize/batch",
+        total=len(req.job_postings),
+        successful=sum(1 for r in results if r["success"]),
+    )
     
     return {
         "total": len(req.job_postings),
@@ -120,7 +132,16 @@ async def upload_cv(file: UploadFile = File(...)) -> Dict[str, Any]:
     content = await file.read()
     async with aiofiles.open(file_path, "wb") as f:
         await f.write(content)
-    
+
+    log_event(
+        log,
+        "upload_cv_success",
+        event="upload_cv_success",
+        endpoint="/upload/cv",
+        file_id=file_id,
+        size=len(content),
+    )
+
     return {
         "file_id": file_id,
         "filename": file.filename,
@@ -144,7 +165,16 @@ async def upload_job(file: UploadFile = File(...)) -> Dict[str, Any]:
     content = await file.read()
     async with aiofiles.open(file_path, "wb") as f:
         await f.write(content)
-    
+
+    log_event(
+        log,
+        "upload_job_success",
+        event="upload_job_success",
+        endpoint="/upload/job",
+        file_id=file_id,
+        size=len(content),
+    )
+
     return {
         "file_id": file_id,
         "filename": file.filename,
@@ -192,6 +222,16 @@ async def process_with_cv(
                 "success": False,
                 "error": str(e)
             })
+
+    log_event(
+        log,
+        "process_done",
+        event="process_done",
+        endpoint="/process/{cv_file_id}",
+        cv_file_id=cv_file_id,
+        total=len(req.job_file_ids),
+        successful=sum(1 for r in results if r["success"]),
+    )
 
     return {
         "total": len(req.job_file_ids),
