@@ -1,10 +1,3 @@
-"""
-Batch processing script for job application optimization.
-
-Processes all job postings in job_posting/ directory with a single CV.
-Outputs detailed results to outputs/ directory.
-"""
-
 import asyncio
 import json
 from pathlib import Path
@@ -16,8 +9,13 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+"""
+Batch processing script for job application optimization.
 
-# --- Utility functions ---
+Processes all job postings in job_posting/ directory with a single CV.
+Outputs detailed results to outputs/ directory.
+"""
+
 
 def _read_text(path: Path) -> str:
     """Read text file safely."""
@@ -81,7 +79,6 @@ def print_match_result(match, title: str):
 
 def print_text_block(title: str, text: str, max_chars: int = 1600):
     """Print text block with optional truncation."""
-    print(f"\n=== {title} ===")
     if not text:
         print("(empty)")
         return
@@ -177,7 +174,7 @@ async def process_job(
     after_score = _get_field(match_after, "overall_score", 0)
     improvement = after_score - before_score
 
-    print(f"\n📊 Improvement: {improvement:+.1f} points")
+    print(f"\nImprovement: {improvement:+.1f} points")
 
     # Show optimized resume
     optimized_resume = _get_field(optimized_output, "optimized_resume", "")
@@ -269,9 +266,7 @@ async def main():
     )
 
     # Print final summary
-    print("\n" + "=" * 80)
     print("BATCH SUMMARY")
-    print("=" * 80)
 
     for i, r in enumerate(results, start=1):
         print(

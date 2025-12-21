@@ -9,7 +9,7 @@ from agents.base import BaseAgent
 from llm_client import BaseLLMClient
 from memory import SharedMemory
 from models import JobProfile, JobRequirement
-from prompts import get_prompt  # ✅ prompt registry / versioning
+from prompts import get_prompt
 
 
 Category = Literal["hard_skill", "soft_skill", "experience", "education", "other"]
@@ -61,7 +61,6 @@ def _clean_md(text: str) -> str:
 
 class JobAnalysisAgent(BaseAgent):
     def __init__(self, llm: BaseLLMClient, memory: SharedMemory, trace_id: Optional[str] = None):
-        # ✅ system prompt comes from prompts.py (versioned)
         prompt = get_prompt("v1.1-job-analysis")
 
         super().__init__(
@@ -79,7 +78,6 @@ class JobAnalysisAgent(BaseAgent):
             observation=f"Job posting length: {len(job_posting)} characters.",
         )
 
-        # This is dynamic context, so it stays here (not in prompts.py).
         user_prompt = f"""
 Parse the following job posting and return JSON with this schema:
 
@@ -102,7 +100,7 @@ JOB POSTING:
 
         data = await self._chat_json(user_prompt, temperature=0.1, label="job_analysis")
 
-        # --- Schema validation + one repair attempt ---
+        # schema validation + one repair attempt
         try:
             payload = JobAnalysisPayload.model_validate(data)
         except Exception as e:

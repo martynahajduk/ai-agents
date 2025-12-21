@@ -1,4 +1,3 @@
-# tracing.py
 from __future__ import annotations
 
 from dataclasses import dataclass, asdict
@@ -24,13 +23,6 @@ class TraceStep:
 class AgentTracer:
     """
     Execution trace for an agent.
-
-    IMPORTANT:
-    Your BaseAgent calls: AgentTracer(agent_name=..., trace_id=...)
-    So we must support those kwargs, otherwise everything explodes.
-
-    Also: some code calls as_dict(), some calls get_full_trace().
-    So we support both (aliases).
     """
 
     def __init__(self, agent_name: Optional[str] = None, trace_id: Optional[str] = None):
@@ -59,9 +51,7 @@ class AgentTracer:
         }
 
     def as_dict(self) -> Dict[str, Any]:
-        # Some agents call tracer.as_dict() so yeah, we keep it.
         return self.get_full_trace()
 
     def to_dict(self) -> Dict[str, Any]:
-        # Another common name, just in case.
         return self.get_full_trace()

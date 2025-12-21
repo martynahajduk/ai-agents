@@ -51,7 +51,6 @@ class MatchResult:
 class ResumeProfile:
     """
     Optional structured resume representation.
-    Keep it minimal unless your pipeline truly needs more fields.
     """
     raw_text: str
 

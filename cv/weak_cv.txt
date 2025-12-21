@@ -1,0 +1,48 @@
+ANNA KOWALSKA
+Junior Data Analyst
+
+SUMMARY
+Recent graduate with basic knowledge of data analysis. Looking for entry-level position to learn and grow in the field of analytics.
+
+EDUCATION
+Warsaw University of Technology
+Bachelor of Science in Computer Science
+Warsaw, Poland
+Sep 2019 - Jun 2023
+
+PROFESSIONAL EXPERIENCE
+
+Data Analyst Intern
+TechStart Solutions, Warsaw, Poland
+Created monthly sales reports in Excel. Wrote simple SQL queries to get data from database. Helped with data cleanup tasks.
+Jul 2022 - Dec 2022
+
+Junior Data Analyst
+Digital Marketing Agency "Creative Minds", Warsaw, Poland
+Make weekly reports for clients using Google Analytics and Excel. Write basic SQL queries (SELECT and JOIN). Build simple dashboards in Google Data Studio. Help marketing team with data requests.
+Jan 2023 - Present
+
+TECHNICAL SKILLS
+Tools: Excel, Google Sheets, Google Data Studio, basic SQL
+Programming: Python (basic), R (learning)
+Databases: PostgreSQL, MySQL
+
+PROJECTS
+
+University Project - Student Grades Analysis
+Analyzed student data using Excel and Python pandas. Created charts in Excel. Wrote queries to get data from database.
+Feb 2023 - May 2023
+
+ONLINE COURSES
+- SQL for Data Analysis (Udemy) - 2022
+- Introduction to Python (Coursera) - 2023
+
+LANGUAGES
+Polish – Native
+English – Intermediate (B1)
+
+SOFT SKILLS
+Hard working
+Team player
+Quick learner
+Good communication

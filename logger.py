@@ -8,10 +8,7 @@ from datetime import datetime, timezone
 from typing import Any, Dict, Optional
 
 
-# --- tiny helpers -----------------------------------------------------------
-
 def _utc_now_iso() -> str:
-    # Chill: always log in UTC, makes debugging across machines way easier.
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
 
@@ -32,7 +29,7 @@ def _safe_json_value(v: Any) -> Any:
     return str(v)
 
 
-# --- JSON formatter ---------------------------------------------------------
+# JSON formatter
 
 class JsonFormatter(logging.Formatter):
     """
@@ -40,10 +37,8 @@ class JsonFormatter(logging.Formatter):
     Perfect for:
     - terminal debugging
     - saving JSONL to file
-    - later ingestion into ELK / Loki / etc.
     """
 
-    # These are the fields we *care about* in your project.
     PROJECT_FIELDS = {
         "trace_id",
         "agent",
@@ -79,7 +74,7 @@ class JsonFormatter(logging.Formatter):
         return json.dumps(base, ensure_ascii=False)
 
 
-# --- public API -------------------------------------------------------------
+# API
 
 def get_logger(name: str = "ai_agents") -> logging.Logger:
     """
@@ -96,21 +91,17 @@ def get_logger(name: str = "ai_agents") -> logging.Logger:
     level_str = os.getenv("LOG_LEVEL", "INFO").upper().strip()
     level = getattr(logging, level_str, logging.INFO)
     logger.setLevel(level)
-    logger.propagate = False  # don't double-log via root logger
+    logger.propagate = False
 
     formatter = JsonFormatter()
 
-    # 1) stdout handler (always on)
     sh = logging.StreamHandler(sys.stdout)
     sh.setLevel(level)
     sh.setFormatter(formatter)
     logger.addHandler(sh)
 
-    # 2) optional JSONL file handler
-    #    Example: set LOG_PATH=outputs/run_logs.jsonl
     log_path = os.getenv("LOG_PATH", "").strip()
     if log_path:
-        # make sure folder exists
         folder = os.path.dirname(log_path)
         if folder:
             os.makedirs(folder, exist_ok=True)
@@ -126,9 +117,6 @@ def get_logger(name: str = "ai_agents") -> logging.Logger:
 
 def log_event(logger: logging.Logger, msg: str, **fields: Any) -> None:
     """
-    Small convenience wrapper so your orchestrator code stays clean.
-    You pass structured fields, we attach them via logging 'extra'.
-
     Example:
         log_event(logger, "agent_start", trace_id=..., agent="JobAnalysisAgent", stage="job_analysis", event="agent_start")
     """

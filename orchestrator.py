@@ -17,9 +17,9 @@ class JobApplicationOrchestrator:
     Orchestrates the 4-agent pipeline for job application optimization.
 
     Pipeline:
-    1. Analyze job posting → extract requirements
+    1. Analyze job posting -> extract requirements
     2. Compute baseline match score (BEFORE)
-    3. Optimize resume → align with requirements
+    3. Optimize resume -> align with requirements
     4. Compute new match score (AFTER)
     5. Generate cover letter (uses optimized resume)
     6. Generate interview prep (uses optimized resume)
@@ -57,19 +57,19 @@ class JobApplicationOrchestrator:
         cover_agent = CoverLetterAgent(self.llm, memory, trace_id)
         interview_agent = InterviewPrepAgent(self.llm, memory, trace_id)
 
-        # --- Step 1: Job Analysis ---
+        # Step 1: Job Analysis-
         job_result = await job_agent.run(job_posting=job_posting)
         job_profile = self._unwrap_result(job_result)
         job_trace = self._unwrap_trace(job_result)
 
-        # --- Step 2: Baseline Scoring ---
+        # Step 2: Baseline Scoring
         match_before = compute_match(
             job_profile=job_profile,
             resume_text=resume_text
         )
         memory.set_match_result("before", match_before)
 
-        # --- Step 3: Resume Optimization ---
+        # step 3: Resume Optimization
         resume_result = await resume_agent.run(
             job_profile=job_profile,
             resume_text=resume_text
@@ -77,10 +77,9 @@ class JobApplicationOrchestrator:
         optimized_output = self._unwrap_result(resume_result)
         resume_trace = self._unwrap_trace(resume_result)
 
-        # Extract optimized resume text
         optimized_resume_text = self._get_optimized_text(optimized_output)
 
-        # --- Step 4: New Scoring (AFTER) ---
+        # Step 4: New Scoring (AFTER)
         match_after = compute_match(
             job_profile=job_profile,
             resume_text=optimized_resume_text
@@ -93,7 +92,7 @@ class JobApplicationOrchestrator:
         if hasattr(optimized_output, "match_result_after"):
             optimized_output.match_result_after = match_after
 
-        # --- Step 5: Cover Letter ---
+        # Step 5: Cover Letter
         cover_result = await cover_agent.run(
             job_profile=job_profile,
             resume_text=optimized_resume_text
@@ -101,7 +100,7 @@ class JobApplicationOrchestrator:
         cover_letter = self._unwrap_result(cover_result)
         cover_trace = self._unwrap_trace(cover_result)
 
-        # --- Step 6: Interview Prep ---
+        # Step 6: Interview Prep
         interview_result = await interview_agent.run(
             job_profile=job_profile,
             resume_text=optimized_resume_text
@@ -109,7 +108,6 @@ class JobApplicationOrchestrator:
         interview_prep = self._unwrap_result(interview_result)
         interview_trace = self._unwrap_trace(interview_result)
 
-        # Return complete results
         return {
             "trace_id": trace_id,
             "job_profile": job_profile,
@@ -146,21 +144,18 @@ class JobApplicationOrchestrator:
         Extract optimized resume text from various possible formats.
         Handles both dataclass attributes and dict keys.
         """
-        # Try common attribute names
         for attr in ("optimized_resume", "optimized_resume_text", "resume_text"):
             if hasattr(optimized_output, attr):
                 val = getattr(optimized_output, attr)
                 if isinstance(val, str):
                     return val
 
-        # Try dict keys
         if isinstance(optimized_output, dict):
             for key in ("optimized_resume", "optimized_resume_text", "resume_text"):
                 val = optimized_output.get(key)
                 if isinstance(val, str):
                     return val
 
-        # Plain string
         if isinstance(optimized_output, str):
             return optimized_output
 
