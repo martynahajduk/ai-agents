@@ -25,9 +25,6 @@ class SharedMemory:
         self.trace_id: str = trace_id or str(uuid.uuid4())
         self._store: Dict[str, Any] = {}
 
-    # -------------------------
-    # small generic helpers
-    # -------------------------
 
     def set(self, key: str, value: Any) -> None:
         self._store[key] = value
@@ -38,19 +35,11 @@ class SharedMemory:
     def get_trace_id(self) -> str:
         return self.trace_id
 
-    # -------------------------
-    # job profile
-    # -------------------------
-
     def set_job_profile(self, profile: JobProfile) -> None:
         self._store["job_profile"] = profile
 
     def get_job_profile(self) -> Optional[JobProfile]:
         return self._store.get("job_profile")
-
-    # -------------------------
-    # resume profile (optional if you use it)
-    # -------------------------
 
     def set_resume_profile(self, profile: Any) -> None:
         self._store["resume_profile"] = profile
@@ -64,9 +53,6 @@ class SharedMemory:
         if isinstance(v, dict):
             return v
         return {"raw_text": str(v)}
-    # -------------------------
-    # match scores (before/after)
-    # -------------------------
 
     def set_match_result(self, key: str, result: MatchResult) -> None:
         # key is usually "before" or "after"
@@ -75,12 +61,7 @@ class SharedMemory:
     def get_match_result(self, key: str) -> Optional[MatchResult]:
         return self._store.get(f"match_{key}")
 
-    # -------------------------
-    # outputs produced by agents
-    # -------------------------
-
     def set_optimized_resume_output(self, output: Any) -> None:
-        # ResumeOptimizerAgent expects this method
         self._store["optimized_resume_output"] = output
 
     def get_optimized_resume_output(self) -> Any:
@@ -97,10 +78,6 @@ class SharedMemory:
 
     def get_interview_prep(self) -> Any:
         return self._store.get("interview_prep")
-
-    # -------------------------
-    # debugging snapshot
-    # -------------------------
 
     def debug_snapshot(self) -> Dict[str, Any]:
         """

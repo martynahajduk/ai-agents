@@ -10,11 +10,6 @@ As an Analytics Engineer within our Data & Analytics team, you will transform da
 Responsibilities
 - Develop and maintain data pipelines and ETL workflows feeding operational dashboards.
 - Design and optimize data models to measure KPIs across teams (activation time, case resolution, upsell pipeline, product usage).
-- Build automated reports and visualizations for day-to-day decision-making and strategic planning.
-- Partner with Operations leadership to automate and improve workflows using data.
-- Support Customer Success and Sales with ad hoc analysis.
-- Maintain data quality, ensure consistency across sources, and document reporting standards.
-- Act as the go-to person for operational analytics and insights.
 
 Who you are
 Must-have
@@ -22,15 +17,9 @@ Must-have
 - Advanced proficiency in SQL and experience working with large-scale datasets.
 - Hands-on experience with BI/visualization tools (Looker, Retool, Tableau, Power BI, or similar).
 - Familiarity with ETL tools and pipeline orchestration (Airflow, dbt, Fivetran).
-- Strong analytical thinking, attention to detail, and ability to explain insights to non-technical stakeholders.
-- Proactive attitude and drive to improve systems/processes.
 
 Nice-to-have
 - Experience with Python.
 - Experience with BigQuery, Tinybird, or Google Cloud Platform (GCP).
 - Knowledge of customer onboarding/support/account management processes.
 
-Benefits
-- Flexible working environment, flexible time off.
-- Lunch vouchers / eco vouchers.
-- Health insurance and pension funding.

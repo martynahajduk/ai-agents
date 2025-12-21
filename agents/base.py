@@ -15,11 +15,6 @@ T = TypeVar("T")
 class BaseAgent(ABC):
     """
     Base class for all agents.
-
-    Improvements vs baseline:
-    - Centralized retry + timeout logic for LLM calls
-    - Small helpers for text and JSON LLM calls
-    - Preserves the existing public API: subclasses still implement run(...)
     """
 
     def __init__(
@@ -49,10 +44,6 @@ class BaseAgent(ABC):
     async def _with_retry(self, fn: Callable[[], Awaitable[T]], *, label: str) -> T:
         """
         Run an async function with retry + timeout.
-
-        Why TypeVar("T")?
-        - If fn returns str, this returns str; if fn returns dict, this returns dict.
-        - Improves type-checking and IDE autocompletion.
         """
         last_err: Optional[Exception] = None
 
@@ -62,7 +53,6 @@ class BaseAgent(ABC):
             except Exception as e:
                 last_err = e
 
-                # Exponential-ish backoff with small jitter
                 if attempt < self.max_retries:
                     sleep_s = 0.4 * (2**attempt) + random.random() * 0.2
                     self.tracer.add_step(
@@ -78,10 +68,9 @@ class BaseAgent(ABC):
             action=f"fail:{label}",
             observation=f"error={type(last_err).__name__}: {last_err}",
         )
-        raise last_err  # type: ignore[misc]
+        raise last_err
 
     async def _chat(self, user_prompt: str, *, temperature: float = 0.2, label: str = "chat") -> str:
-        """Convenience wrapper for LLM chat() with retry/timeout."""
         return await self._with_retry(
             lambda: self.llm.chat(self.system_prompt, user_prompt, temperature=temperature),
             label=label,
@@ -95,7 +84,6 @@ class BaseAgent(ABC):
         label: str = "chat_json",
         json_retries: int = 2,
     ) -> Dict[str, Any]:
-        """Convenience wrapper for LLM chat_json() with retry/timeout."""
         return await self._with_retry(
             lambda: self.llm.chat_json(self.system_prompt, user_prompt, temperature=temperature, max_retries=json_retries),
             label=label,

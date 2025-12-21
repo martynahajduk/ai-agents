@@ -111,8 +111,7 @@ class BaseLLMClient(ABC):
 
 class OllamaLLMClient(BaseLLMClient):
     """
-    Async Ollama client using the official ollama Python package.
-
+    Async Ollama client
     Env support:
       - OLLAMA_HOST
       - OLLAMA_MODEL
@@ -120,7 +119,6 @@ class OllamaLLMClient(BaseLLMClient):
 
     def __init__(self, model: Optional[str] = None, host: Optional[str] = None):
         self.model = model or os.getenv("OLLAMA_MODEL") or "llama3"
-        # Accept both names just in case (you currently use OLLAMA_HOST)
         host = host or os.getenv("OLLAMA_HOST") or os.getenv("OLLAMA_BASE_URL") or "http://127.0.0.1:11434"
         self.client = OllamaAsyncClient(host=host)
 

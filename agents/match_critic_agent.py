@@ -12,10 +12,9 @@ class MatchCriticAgent(BaseAgent):
 
     Purpose:
     - Look at missing requirements after optimization
-    - Suggest *truthful* resume edits (only things supported by ORIGINAL resume)
+    - Suggest truthful resume edits (only things supported by ORIGINAL resume)
 
-    Think of it as the "quality guard":
-    it helps when the resume got prettier but match score dropped.
+    It helps when the resume got prettier but match score dropped.
     """
 
     def __init__(self, llm, memory, trace_id: Optional[str] = None):

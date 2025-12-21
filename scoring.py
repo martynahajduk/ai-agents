@@ -37,10 +37,10 @@ def _coverage_score(req_text: str, resume_token_set: set[str]) -> float:
         return 0.0
 
     found = sum(1 for t in req_tokens if t in resume_token_set)
-    base_score = found / max(1, len(req_tokens))
+    base_score = found / len(req_tokens)
 
     if found > 0:
-        bonus = 0.1 * min(found / len(req_tokens), 0.3)
+        bonus = 0.15 * min(found / len(req_tokens), 0.4)
         return min(base_score + bonus, 1.0)
 
     return base_score

@@ -59,7 +59,7 @@ class CoverLetterAgent(BaseAgent):
         Generate a cover letter that:
         - Matches the job posting.
         - Emphasizes the most relevant skills/experience.
-        - Does NOT invent facts (uses allowed facts constraints).
+        - Does not invent facts (uses allowed facts constraints).
         """
 
         # Pull structured resume profile from memory if available
@@ -123,5 +123,4 @@ Rules:
         cover_letter = await self._chat(user_prompt, temperature=0.3, label="cover_letter")
         clean = _strip_common_preamble(cover_letter).strip()
 
-        # IMPORTANT: orchestrator expects {"result": ...}
         return {"result": clean, "trace": self.tracer.as_dict()}

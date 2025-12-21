@@ -63,5 +63,4 @@ Return STRICT JSON with two keys only:
 
         interview = await self._chat_json(user_prompt, temperature=0.3, label="interview_prep", json_retries=2)
 
-        # IMPORTANT: orchestrator expects {"result": ...}
         return {"result": interview, "trace": self.tracer.as_dict()}
